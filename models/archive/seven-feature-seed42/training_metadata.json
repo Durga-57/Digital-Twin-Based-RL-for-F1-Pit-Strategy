@@ -1,0 +1,133 @@
+{
+  "architecture": "DoubleDQN-7x128x128x4",
+  "feature_names": [
+    "lap_fraction",
+    "compound_encoded",
+    "tyre_wear_scaled",
+    "fuel_load_scaled",
+    "gap_ahead_scaled",
+    "gap_behind_scaled",
+    "position_scaled"
+  ],
+  "normalization": {
+    "lap": "completed / scheduled",
+    "compound": "soft=0, medium=0.5, hard=1",
+    "tyre": "age / calibrated compound maximum age, clipped to [0,1]; wear proxy",
+    "fuel": "remaining assumed fuel / 105 kg",
+    "gap": "seconds / 60, clipped to [0,1]",
+    "position": "(position - 1) / (field size - 1), or zero for solo field"
+  },
+  "position_rewards": [
+    2500,
+    1800,
+    1500,
+    1200,
+    1000,
+    800,
+    600,
+    400,
+    200,
+    100,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "seed": 42,
+  "episodes": 1500,
+  "steps": 80500,
+  "updates": 19998,
+  "reward_scale": 2500.0,
+  "gamma": 1.0,
+  "years": [
+    2022,
+    2023
+  ],
+  "calibration_hash": "64cf6ad6425a08fa0d6263a3bd56804cadbe0855b3d893dad3ffe8e932def8cd",
+  "source_files": [
+    {
+      "race_id": "2022-Bahrain",
+      "sha256": "865dd4405934497067c5d6d9acba1b3e28e945176655174fc83dbc35ee634fb2",
+      "rows": 1125,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2022-Silverstone",
+      "sha256": "c425dbecc6b12c42714d3dc3e47279ed982cb118190f53ee744ef9786469d402",
+      "rows": 815,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2022-Monza",
+      "sha256": "30949a7601e3cf99f3104921a3e478cfe46b83f570003569aff50bac5887958f",
+      "rows": 971,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2023-Bahrain",
+      "sha256": "102983b590eaeb8b60af4814b95841967d36d49188a89f486a499449bd6636f3",
+      "rows": 1056,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2023-Silverstone",
+      "sha256": "17be81a1cd10be0fc8c04340d960235bb4e31c896b47ba07d7f4cb4ab15a5663",
+      "rows": 971,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2023-Monza",
+      "sha256": "7c2558e91a2b920d0e254e9f001bf02f5b704fbd05e9f67b904bf0d6099b20ef",
+      "rows": 967,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    }
+  ],
+  "env_config": {
+    "laps": 57,
+    "driver": "HAM",
+    "starting_compound": 1,
+    "starting_age": 0,
+    "starting_position": 7,
+    "field_size": 20,
+    "gamma": 1.0,
+    "shaping": false,
+    "potential_scale": 0.001,
+    "stochastic": true,
+    "safety_car_probability": 0.0,
+    "reward_mode": "sparse_position"
+  },
+  "created_at": "2026-11-06T17:40:39.971549+00:00",
+  "q_units": "expected undiscounted reward / 2500",
+  "masking": true,
+  "package_versions": {
+    "torch": "2.13.0",
+    "numpy": "2.4.6",
+    "gymnasium": "0.29.1",
+    "fastf1": "3.4.5",
+    "scipy": "1.18.0"
+  },
+  "source_hashes": {
+    "engine/train_rl.py": "ccc2bfa02a10f90f8164be1eb953b1dc88f184f3870e359f8709f6bf96269039",
+    "engine/f1_env.py": "43faa96944cfab41e607212b08f745e67677f3a7db2cb348ff6e6911e6757817",
+    "engine/calibration.py": "22af76c5dbafcccb9004c0c85b52b019790cd7c490d8f77c5377a497b6204637",
+    "src/research/env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+    "src/research/data.py": "725c9c9d7e7b1e89a1334c9f2d62e7f0ceeb2db401eb744959eb4f5be77c9055"
+  },
+  "limitations": [
+    "Seven features omit tyre inventory, used compounds and circuit identity.",
+    "Wear and fuel are assumed proxies; field/traffic dynamics remain unvalidated.",
+    "Historical data calibrate simulator dynamics; RL learns from simulated interactions."
+  ]
+}

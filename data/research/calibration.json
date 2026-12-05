@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "calibrationRaces": [
+    "2022-Bahrain",
+    "2022-Silverstone",
+    "2022-Monza"
+  ],
+  "evaluationRaces": [
+    "2023-Bahrain",
+    "2023-Silverstone",
+    "2023-Monza"
+  ],
+  "models": {
+    "Bahrain": {
+      "circuit": "Bahrain",
+      "trainRaceId": "2022-Bahrain",
+      "trainHash": "a0b2e91b2c509301bfadb516798750138e1ff96191883189520afaca4b6a420c",
+      "drivers": [
+        "ALB",
+        "ALO",
+        "BOT",
+        "GAS",
+        "HAM",
+        "HUL",
+        "LAT",
+        "LEC",
+        "MAG",
+        "MSC",
+        "NOR",
+        "OCO",
+        "PER",
+        "RIC",
+        "RUS",
+        "SAI",
+        "STR",
+        "TSU",
+        "VER",
+        "ZHO"
+      ],
+      "coefficients": [
+        97.50284056588707,
+        -0.03971220713099865,
+        -0.07609209248489797,
+        0.1328050571815352,
+        0.14170537571180622,
+        0.14736211501946161,
+        -0.8741731851355089,
+        -1.2119577952080038,
+        -1.153384370831805,
+        -2.219805451896567,
+        0.4767540176346481,
+        0.5588154960540521,
+        -2.8298526415050236,
+        -1.425420417321519,
+        -0.55695317156189,
+        -0.06003879163760551,
+        -1.119701940743496,
+        -2.5527362911884497,
+        0.13565739549540257,
+        -1.8831152917557834,
+        -2.480805066883539,
+        -0.1301319906370515,
+        -0.9544800263939538,
+        -2.641949432767895,
+        -1.0581022455320943
+      ],
+      "compoundSamples": {
+        "SOFT": 460,
+        "MEDIUM": 288,
+        "HARD": 90
+      },
+      "trainSamples": 838,
+      "totalLaps": 57,
+      "ageRanges": {
+        "SOFT": [
+          2.0,
+          22.0
+        ],
+        "MEDIUM": [
+          2.0,
+          23.0
+        ],
+        "HARD": [
+          2.0,
+          18.0
+        ]
+      },
+      "pitLoss": 24.655161246298647,
+      "pitSamples": 33,
+      "residualStd": 0.6844191990837506,
+      "assumptions": [
+        "Fuel starts at 105 kg; linear burn over scheduled laps; 0.03 s/kg.",
+        "Linear compound-age degradation with driver intercepts.",
+        "Cross-year pace changes are not fitted from the test race."
+      ]
+    },
+    "Silverstone": {
+      "circuit": "Silverstone",
+      "trainRaceId": "2022-Silverstone",
+      "trainHash": "fb0de901f2c0cad30a4c8fbfcd7caf852b2b658d3a121a4531878f5d558c444b",
+      "drivers": [
+        "ALO",
+        "BOT",
+        "GAS",
+        "HAM",
+        "LAT",
+        "LEC",
+        "MAG",
+        "MSC",
+        "NOR",
+        "OCO",
+        "PER",
+        "RIC",
+        "SAI",
+        "STR",
+        "TSU",
+        "VER",
+        "VET"
+      ],
+      "coefficients": [
+        93.26505233965517,
+        -0.4861499419779498,
+        -1.5026530851368556,
+        7.767706750603976e-19,
+        2.567604810516397e-20,
+        0.01820436822529196,
+        1.9990918911140598,
+        2.3707098098928823,
+        -0.7294418604651179,
+        1.3203894756247374,
+        -0.20309367334646428,
+        0.532598759245916,
+        0.7716063975142085,
+        0.06919104441478714,
+        1.401497636963145,
+        -0.406513891931489,
+        1.171539005262915,
+        -1.5294403057824988,
+        0.9222654065184476,
+        2.195305075958161,
+        -0.2300650457603763,
+        0.19577851913871178
+      ],
+      "compoundSamples": {
+        "SOFT": 166,
+        "MEDIUM": 337,
+        "HARD": 151
+      },
+      "trainSamples": 654,
+      "totalLaps": 52,
+      "ageRanges": {
+        "SOFT": [
+          2.0,
+          20.0
+        ],
+        "MEDIUM": [
+          2.0,
+          34.0
+        ],
+        "HARD": [
+          2.0,
+          27.0
+        ]
+      },
+      "pitLoss": 21.111160717010087,
+      "pitSamples": 18,
+      "residualStd": 5.7069090474314805,
+      "assumptions": [
+        "Fuel starts at 105 kg; linear burn over scheduled laps; 0.03 s/kg.",
+        "Linear compound-age degradation with driver intercepts.",
+        "Cross-year pace changes are not fitted from the test race."
+      ]
+    },
+    "Monza": {
+      "circuit": "Monza",
+      "trainRaceId": "2022-Monza",
+      "trainHash": "31ec292f275f9c1ebfe9dcf819f54b0e6c6d5be1df8a70c63fef695aefadff9a",
+      "drivers": [
+        "ALO",
+        "BOT",
+        "DEV",
+        "GAS",
+        "HAM",
+        "LAT",
+        "LEC",
+        "MAG",
+        "MSC",
+        "NOR",
+        "OCO",
+        "PER",
+        "RIC",
+        "RUS",
+        "SAI",
+        "STR",
+        "TSU",
+        "VER",
+        "VET",
+        "ZHO"
+      ],
+      "coefficients": [
+        84.70389237512994,
+        -0.1514931187595061,
+        0.31724660162555257,
+        0.0387880723176769,
+        0.04548980560754809,
+        0.056417854853855545,
+        0.3009105697020518,
+        0.3585235244041928,
+        -0.0299981614907791,
+        -0.46659165083713,
+        0.14810146650373832,
+        -1.3906188911491595,
+        0.625394527293067,
+        0.28722886198338315,
+        -0.4277864893164169,
+        0.10483167115180894,
+        -1.3067963013613002,
+        -0.007005636275008873,
+        -1.072782935466933,
+        -0.9072754620049742,
+        0.46422670299568264,
+        0.035495738818682496,
+        -1.5064842973019088,
+        0.1456958752661929,
+        -0.041283694152319445
+      ],
+      "compoundSamples": {
+        "SOFT": 143,
+        "MEDIUM": 339,
+        "HARD": 248
+      },
+      "trainSamples": 730,
+      "totalLaps": 53,
+      "ageRanges": {
+        "SOFT": [
+          2.0,
+          24.0
+        ],
+        "MEDIUM": [
+          2.0,
+          34.0
+        ],
+        "HARD": [
+          2.0,
+          34.0
+        ]
+      },
+      "pitLoss": 25.46289175799967,
+      "pitSamples": 19,
+      "residualStd": 0.42166190578016943,
+      "assumptions": [
+        "Fuel starts at 105 kg; linear burn over scheduled laps; 0.03 s/kg.",
+        "Linear compound-age degradation with driver intercepts.",
+        "Cross-year pace changes are not fitted from the test race."
+      ]
+    }
+  },
+  "validation": [
+    {
+      "raceId": "2023-Bahrain",
+      "trainRaceId": "2022-Bahrain",
+      "n": 889,
+      "mae": 1.041031617811096,
+      "rmse": 1.2894511751138569,
+      "bias": 0.8121449724206763,
+      "perCompound": {
+        "SOFT": {
+          "n": 374,
+          "mae": 0.9281637602372812
+        },
+        "MEDIUM": {
+          "n": 8,
+          "mae": 1.6305168669801837
+        },
+        "HARD": {
+          "n": 507,
+          "mae": 1.1149895995453254
+        }
+      },
+      "scope": "Held-out race, clean green laps only; pit/SC dynamics not validated",
+      "unseenDrivers": [
+        "DEV",
+        "PIA",
+        "SAR"
+      ]
+    },
+    {
+      "raceId": "2023-Silverstone",
+      "trainRaceId": "2022-Silverstone",
+      "n": 782,
+      "mae": 1.9011363320461083,
+      "rmse": 2.1040387256941853,
+      "bias": 1.8508921709109054,
+      "perCompound": {
+        "SOFT": {
+          "n": 244,
+          "mae": 1.6884877059080035
+        },
+        "MEDIUM": {
+          "n": 424,
+          "mae": 2.1263881139532455
+        },
+        "HARD": {
+          "n": 114,
+          "mae": 1.5185004482660327
+        }
+      },
+      "scope": "Held-out race, clean green laps only; pit/SC dynamics not validated",
+      "unseenDrivers": [
+        "ALB",
+        "DEV",
+        "HUL",
+        "PIA",
+        "RUS",
+        "SAR",
+        "ZHO"
+      ]
+    },
+    {
+      "raceId": "2023-Monza",
+      "trainRaceId": "2022-Monza",
+      "n": 859,
+      "mae": 0.5117867345557444,
+      "rmse": 0.6714193577993529,
+      "bias": -0.003794392444758235,
+      "perCompound": {
+        "SOFT": {
+          "n": 0,
+          "mae": null
+        },
+        "MEDIUM": {
+          "n": 388,
+          "mae": 0.5236233986826683
+        },
+        "HARD": {
+          "n": 471,
+          "mae": 0.5020359369310173
+        }
+      },
+      "scope": "Held-out race, clean green laps only; pit/SC dynamics not validated",
+      "unseenDrivers": [
+        "ALB",
+        "HUL",
+        "LAW",
+        "PIA",
+        "SAR"
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "2022-Bahrain": "a0b2e91b2c509301bfadb516798750138e1ff96191883189520afaca4b6a420c",
+    "2023-Bahrain": "26fbde238e15d2ad7cf5a9544a2cd30c0e4deef416d15c2b7cc8ba7779a232b1",
+    "2022-Silverstone": "fb0de901f2c0cad30a4c8fbfcd7caf852b2b658d3a121a4531878f5d558c444b",
+    "2023-Silverstone": "1d9afd25987ee5279de734112689c22e175a20897cc9ec83e0c8413e581c685a",
+    "2022-Monza": "31ec292f275f9c1ebfe9dcf819f54b0e6c6d5be1df8a70c63fef695aefadff9a",
+    "2023-Monza": "83eb9e735cc476c020351ab549162e15152100e4a716139a3aadb512d6a268d0"
+  }
+}

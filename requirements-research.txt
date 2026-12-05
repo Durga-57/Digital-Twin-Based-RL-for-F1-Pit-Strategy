@@ -1,0 +1,2 @@
+# Install on top of requirements.txt. See RESEARCH.md for the tested environment.
+timeshap==1.0.4

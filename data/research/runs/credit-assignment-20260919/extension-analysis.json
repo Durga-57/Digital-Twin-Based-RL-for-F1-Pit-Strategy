@@ -1,0 +1,991 @@
+{
+  "schemaVersion": 1,
+  "runId": "credit-assignment-20260919",
+  "analysis": "Post-hoc extension of paired development-run comparisons",
+  "comparisonFamily": {
+    "status": "post-hoc",
+    "totalTests": 21,
+    "pairs": [
+      {
+        "method": "shaped",
+        "baseline": "fixed"
+      },
+      {
+        "method": "shaped",
+        "baseline": "greedy"
+      },
+      {
+        "method": "shaped",
+        "baseline": "historical_schedule"
+      },
+      {
+        "method": "unshaped",
+        "baseline": "fixed"
+      },
+      {
+        "method": "unshaped",
+        "baseline": "greedy"
+      },
+      {
+        "method": "unshaped",
+        "baseline": "historical_schedule"
+      },
+      {
+        "method": "shaped",
+        "baseline": "unshaped"
+      }
+    ],
+    "circuits": [
+      "Bahrain",
+      "Monza",
+      "Silverstone"
+    ],
+    "correction": "Holm across all 21 comparisons",
+    "deltaConvention": "method minus baseline; negative favors method"
+  },
+  "inputs": {
+    "reportSha256": "0fce1dce043d9ad57c23fe116fae33645c1304b178cd707f229ff09d6dbdee0e",
+    "rawEvaluationSha256": "e056f2c0d50137ec0648d3fddad510f5b4a18804b91b9d1a51c6f456dd3fcc34",
+    "summarizerSha256": "d526fb783f7aa0abafb99df2c0d4e1d77da126fb95ac4739924afe84e966c489"
+  },
+  "evaluationGrids": [
+    {
+      "circuit": "Bahrain",
+      "trainingSeeds": [
+        11,
+        22,
+        33
+      ],
+      "scenarioSeeds": [
+        50000,
+        50001,
+        50002,
+        50003,
+        50004,
+        50005,
+        50006,
+        50007,
+        50008,
+        50009,
+        50010,
+        50011,
+        50012,
+        50013,
+        50014,
+        50015,
+        50016,
+        50017,
+        50018,
+        50019
+      ]
+    },
+    {
+      "circuit": "Monza",
+      "trainingSeeds": [
+        11,
+        22,
+        33
+      ],
+      "scenarioSeeds": [
+        50000,
+        50001,
+        50002,
+        50003,
+        50004,
+        50005,
+        50006,
+        50007,
+        50008,
+        50009,
+        50010,
+        50011,
+        50012,
+        50013,
+        50014,
+        50015,
+        50016,
+        50017,
+        50018,
+        50019
+      ]
+    },
+    {
+      "circuit": "Silverstone",
+      "trainingSeeds": [
+        11,
+        22,
+        33
+      ],
+      "scenarioSeeds": [
+        50000,
+        50001,
+        50002,
+        50003,
+        50004,
+        50005,
+        50006,
+        50007,
+        50008,
+        50009,
+        50010,
+        50011,
+        50012,
+        50013,
+        50014,
+        50015,
+        50016,
+        50017,
+        50018,
+        50019
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "file": "unshaped-11.pt",
+      "sha256": "b52f1183ccacce3aad6cf1fbf8eadca87b70d11e85daa7f4870949f7d7b1a305",
+      "trainingSeed": 11,
+      "shaping": false,
+      "episodes": 600,
+      "environmentSteps": 32400,
+      "gradientUpdates": 2372,
+      "updatesPerEpisode": 4,
+      "agentConfig": {
+        "features": 22,
+        "hidden": 32,
+        "gamma": 1.0,
+        "learning_rate": 0.0005,
+        "batch_size": 8,
+        "capacity": 500,
+        "alpha": 0.6,
+        "target_interval": 50,
+        "n_step": 10
+      },
+      "environmentConfig": {
+        "laps": 53,
+        "driver": "HAM",
+        "starting_compound": 1,
+        "starting_age": 0,
+        "starting_position": 6,
+        "field_size": 20,
+        "gamma": 1.0,
+        "shaping": false,
+        "potential_scale": 0.001,
+        "stochastic": true,
+        "safety_car_probability": 0.0,
+        "reward_mode": "sparse_position"
+      },
+      "trainingCircuits": [
+        "Bahrain",
+        "Silverstone",
+        "Monza"
+      ],
+      "episodesPerCircuit": {
+        "Bahrain": 200,
+        "Silverstone": 200,
+        "Monza": 200
+      },
+      "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+      "sourceHashes": {
+        "agent.py": "8704f044198bcddf4e81b6933a0f9f981070f9ee8d9a734678bdacf8018c8f9e",
+        "data.py": "d37cdc71084b2baad592c9044be0dcd6f830e6c71f70a1f23a2c67a14fa5fa85",
+        "env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+        "experiment.py": "81b7814e41c6d518d504a7bf1b2b4014bf4aece2b8ffe0f70d37e80769a7b61f",
+        "explain.py": "761e5ea553da54b1062eaede5e880ff522f5c2a22e38c395177203d41c8527de",
+        "online_validation.py": "b4c50fbdc9c82bc8f97e248f5b85972f1b1296b070c79161cd94298e970c7787",
+        "report.py": "39c19a3306468571d018b3d49e2986b71701fd503c56ebce12c0cc7ac661dd7a",
+        "__init__.py": "3c32b08c54425431b2b022100371c5fef9d4c59e8129387cf70d9b48349711b1"
+      }
+    },
+    {
+      "file": "unshaped-22.pt",
+      "sha256": "71f914fde6a0cad151b1fd96ce0c42591eb0aa216223a9fdac10047c95b71ba9",
+      "trainingSeed": 22,
+      "shaping": false,
+      "episodes": 600,
+      "environmentSteps": 32400,
+      "gradientUpdates": 2372,
+      "updatesPerEpisode": 4,
+      "agentConfig": {
+        "features": 22,
+        "hidden": 32,
+        "gamma": 1.0,
+        "learning_rate": 0.0005,
+        "batch_size": 8,
+        "capacity": 500,
+        "alpha": 0.6,
+        "target_interval": 50,
+        "n_step": 10
+      },
+      "environmentConfig": {
+        "laps": 53,
+        "driver": "HAM",
+        "starting_compound": 1,
+        "starting_age": 0,
+        "starting_position": 6,
+        "field_size": 20,
+        "gamma": 1.0,
+        "shaping": false,
+        "potential_scale": 0.001,
+        "stochastic": true,
+        "safety_car_probability": 0.0,
+        "reward_mode": "sparse_position"
+      },
+      "trainingCircuits": [
+        "Bahrain",
+        "Silverstone",
+        "Monza"
+      ],
+      "episodesPerCircuit": {
+        "Bahrain": 200,
+        "Silverstone": 200,
+        "Monza": 200
+      },
+      "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+      "sourceHashes": {
+        "agent.py": "8704f044198bcddf4e81b6933a0f9f981070f9ee8d9a734678bdacf8018c8f9e",
+        "data.py": "d37cdc71084b2baad592c9044be0dcd6f830e6c71f70a1f23a2c67a14fa5fa85",
+        "env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+        "experiment.py": "81b7814e41c6d518d504a7bf1b2b4014bf4aece2b8ffe0f70d37e80769a7b61f",
+        "explain.py": "761e5ea553da54b1062eaede5e880ff522f5c2a22e38c395177203d41c8527de",
+        "online_validation.py": "b4c50fbdc9c82bc8f97e248f5b85972f1b1296b070c79161cd94298e970c7787",
+        "report.py": "39c19a3306468571d018b3d49e2986b71701fd503c56ebce12c0cc7ac661dd7a",
+        "__init__.py": "3c32b08c54425431b2b022100371c5fef9d4c59e8129387cf70d9b48349711b1"
+      }
+    },
+    {
+      "file": "unshaped-33.pt",
+      "sha256": "3644c17b4a60dda47ed1aeca6703288587ea44b77c756b1618e0d8ef80c1b3bb",
+      "trainingSeed": 33,
+      "shaping": false,
+      "episodes": 600,
+      "environmentSteps": 32400,
+      "gradientUpdates": 2372,
+      "updatesPerEpisode": 4,
+      "agentConfig": {
+        "features": 22,
+        "hidden": 32,
+        "gamma": 1.0,
+        "learning_rate": 0.0005,
+        "batch_size": 8,
+        "capacity": 500,
+        "alpha": 0.6,
+        "target_interval": 50,
+        "n_step": 10
+      },
+      "environmentConfig": {
+        "laps": 53,
+        "driver": "HAM",
+        "starting_compound": 1,
+        "starting_age": 0,
+        "starting_position": 6,
+        "field_size": 20,
+        "gamma": 1.0,
+        "shaping": false,
+        "potential_scale": 0.001,
+        "stochastic": true,
+        "safety_car_probability": 0.0,
+        "reward_mode": "sparse_position"
+      },
+      "trainingCircuits": [
+        "Bahrain",
+        "Silverstone",
+        "Monza"
+      ],
+      "episodesPerCircuit": {
+        "Bahrain": 200,
+        "Silverstone": 200,
+        "Monza": 200
+      },
+      "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+      "sourceHashes": {
+        "agent.py": "8704f044198bcddf4e81b6933a0f9f981070f9ee8d9a734678bdacf8018c8f9e",
+        "data.py": "d37cdc71084b2baad592c9044be0dcd6f830e6c71f70a1f23a2c67a14fa5fa85",
+        "env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+        "experiment.py": "81b7814e41c6d518d504a7bf1b2b4014bf4aece2b8ffe0f70d37e80769a7b61f",
+        "explain.py": "761e5ea553da54b1062eaede5e880ff522f5c2a22e38c395177203d41c8527de",
+        "online_validation.py": "b4c50fbdc9c82bc8f97e248f5b85972f1b1296b070c79161cd94298e970c7787",
+        "report.py": "39c19a3306468571d018b3d49e2986b71701fd503c56ebce12c0cc7ac661dd7a",
+        "__init__.py": "3c32b08c54425431b2b022100371c5fef9d4c59e8129387cf70d9b48349711b1"
+      }
+    },
+    {
+      "file": "shaped-11.pt",
+      "sha256": "a14a99437adccb41106401f4349e8867703a9b8d94600e1c4f28e5cfd4d00c7f",
+      "trainingSeed": 11,
+      "shaping": true,
+      "episodes": 600,
+      "environmentSteps": 32400,
+      "gradientUpdates": 2372,
+      "updatesPerEpisode": 4,
+      "agentConfig": {
+        "features": 22,
+        "hidden": 32,
+        "gamma": 1.0,
+        "learning_rate": 0.0005,
+        "batch_size": 8,
+        "capacity": 500,
+        "alpha": 0.6,
+        "target_interval": 50,
+        "n_step": 10
+      },
+      "environmentConfig": {
+        "laps": 53,
+        "driver": "HAM",
+        "starting_compound": 1,
+        "starting_age": 0,
+        "starting_position": 6,
+        "field_size": 20,
+        "gamma": 1.0,
+        "shaping": true,
+        "potential_scale": 0.001,
+        "stochastic": true,
+        "safety_car_probability": 0.0,
+        "reward_mode": "sparse_position"
+      },
+      "trainingCircuits": [
+        "Bahrain",
+        "Silverstone",
+        "Monza"
+      ],
+      "episodesPerCircuit": {
+        "Bahrain": 200,
+        "Silverstone": 200,
+        "Monza": 200
+      },
+      "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+      "sourceHashes": {
+        "agent.py": "8704f044198bcddf4e81b6933a0f9f981070f9ee8d9a734678bdacf8018c8f9e",
+        "data.py": "d37cdc71084b2baad592c9044be0dcd6f830e6c71f70a1f23a2c67a14fa5fa85",
+        "env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+        "experiment.py": "81b7814e41c6d518d504a7bf1b2b4014bf4aece2b8ffe0f70d37e80769a7b61f",
+        "explain.py": "761e5ea553da54b1062eaede5e880ff522f5c2a22e38c395177203d41c8527de",
+        "online_validation.py": "b4c50fbdc9c82bc8f97e248f5b85972f1b1296b070c79161cd94298e970c7787",
+        "report.py": "39c19a3306468571d018b3d49e2986b71701fd503c56ebce12c0cc7ac661dd7a",
+        "__init__.py": "3c32b08c54425431b2b022100371c5fef9d4c59e8129387cf70d9b48349711b1"
+      }
+    },
+    {
+      "file": "shaped-22.pt",
+      "sha256": "51619aa0461816456cac8be1047093e9f0c33058404cc85b81b35e32aa7be89d",
+      "trainingSeed": 22,
+      "shaping": true,
+      "episodes": 600,
+      "environmentSteps": 32400,
+      "gradientUpdates": 2372,
+      "updatesPerEpisode": 4,
+      "agentConfig": {
+        "features": 22,
+        "hidden": 32,
+        "gamma": 1.0,
+        "learning_rate": 0.0005,
+        "batch_size": 8,
+        "capacity": 500,
+        "alpha": 0.6,
+        "target_interval": 50,
+        "n_step": 10
+      },
+      "environmentConfig": {
+        "laps": 53,
+        "driver": "HAM",
+        "starting_compound": 1,
+        "starting_age": 0,
+        "starting_position": 6,
+        "field_size": 20,
+        "gamma": 1.0,
+        "shaping": true,
+        "potential_scale": 0.001,
+        "stochastic": true,
+        "safety_car_probability": 0.0,
+        "reward_mode": "sparse_position"
+      },
+      "trainingCircuits": [
+        "Bahrain",
+        "Silverstone",
+        "Monza"
+      ],
+      "episodesPerCircuit": {
+        "Bahrain": 200,
+        "Silverstone": 200,
+        "Monza": 200
+      },
+      "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+      "sourceHashes": {
+        "agent.py": "8704f044198bcddf4e81b6933a0f9f981070f9ee8d9a734678bdacf8018c8f9e",
+        "data.py": "d37cdc71084b2baad592c9044be0dcd6f830e6c71f70a1f23a2c67a14fa5fa85",
+        "env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+        "experiment.py": "81b7814e41c6d518d504a7bf1b2b4014bf4aece2b8ffe0f70d37e80769a7b61f",
+        "explain.py": "761e5ea553da54b1062eaede5e880ff522f5c2a22e38c395177203d41c8527de",
+        "online_validation.py": "b4c50fbdc9c82bc8f97e248f5b85972f1b1296b070c79161cd94298e970c7787",
+        "report.py": "39c19a3306468571d018b3d49e2986b71701fd503c56ebce12c0cc7ac661dd7a",
+        "__init__.py": "3c32b08c54425431b2b022100371c5fef9d4c59e8129387cf70d9b48349711b1"
+      }
+    },
+    {
+      "file": "shaped-33.pt",
+      "sha256": "b985b5db5e0b454b6c447b9827311f823ae4b2a2775ab85812a828f3d78cb916",
+      "trainingSeed": 33,
+      "shaping": true,
+      "episodes": 600,
+      "environmentSteps": 32400,
+      "gradientUpdates": 2372,
+      "updatesPerEpisode": 4,
+      "agentConfig": {
+        "features": 22,
+        "hidden": 32,
+        "gamma": 1.0,
+        "learning_rate": 0.0005,
+        "batch_size": 8,
+        "capacity": 500,
+        "alpha": 0.6,
+        "target_interval": 50,
+        "n_step": 10
+      },
+      "environmentConfig": {
+        "laps": 53,
+        "driver": "HAM",
+        "starting_compound": 1,
+        "starting_age": 0,
+        "starting_position": 6,
+        "field_size": 20,
+        "gamma": 1.0,
+        "shaping": true,
+        "potential_scale": 0.001,
+        "stochastic": true,
+        "safety_car_probability": 0.0,
+        "reward_mode": "sparse_position"
+      },
+      "trainingCircuits": [
+        "Bahrain",
+        "Silverstone",
+        "Monza"
+      ],
+      "episodesPerCircuit": {
+        "Bahrain": 200,
+        "Silverstone": 200,
+        "Monza": 200
+      },
+      "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+      "sourceHashes": {
+        "agent.py": "8704f044198bcddf4e81b6933a0f9f981070f9ee8d9a734678bdacf8018c8f9e",
+        "data.py": "d37cdc71084b2baad592c9044be0dcd6f830e6c71f70a1f23a2c67a14fa5fa85",
+        "env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+        "experiment.py": "81b7814e41c6d518d504a7bf1b2b4014bf4aece2b8ffe0f70d37e80769a7b61f",
+        "explain.py": "761e5ea553da54b1062eaede5e880ff522f5c2a22e38c395177203d41c8527de",
+        "online_validation.py": "b4c50fbdc9c82bc8f97e248f5b85972f1b1296b070c79161cd94298e970c7787",
+        "report.py": "39c19a3306468571d018b3d49e2986b71701fd503c56ebce12c0cc7ac661dd7a",
+        "__init__.py": "3c32b08c54425431b2b022100371c5fef9d4c59e8129387cf70d9b48349711b1"
+      }
+    }
+  ],
+  "benchmark": [
+    {
+      "circuit": "Bahrain",
+      "method": "shaped",
+      "meanPosition": 16.466666666666665,
+      "standardDeviation": 2.8963253555102804,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 5718.463678882648,
+      "meanPitStops": 1.6666666666666667,
+      "descriptiveRollouts": 60,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "unshaped",
+      "meanPosition": 9.883333333333333,
+      "standardDeviation": 2.82297875293953,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 5675.347231029047,
+      "meanPitStops": 2.1333333333333333,
+      "descriptiveRollouts": 60,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "fixed",
+      "meanPosition": 11.4,
+      "standardDeviation": 1.729009451741235,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 5682.267725539156,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "greedy",
+      "meanPosition": 8.65,
+      "standardDeviation": 1.4244112357114618,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 5668.820699125792,
+      "meanPitStops": 2.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "historical_schedule",
+      "meanPosition": 9.6,
+      "standardDeviation": 1.0462967275611939,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 5673.63317015401,
+      "meanPitStops": 2.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "shaped",
+      "meanPosition": 17.583333333333332,
+      "standardDeviation": 2.7450520458569225,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4581.943304146393,
+      "meanPitStops": 2.0,
+      "descriptiveRollouts": 60,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "unshaped",
+      "meanPosition": 11.8,
+      "standardDeviation": 1.6549873264914923,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4550.770648468567,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 60,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "fixed",
+      "meanPosition": 9.55,
+      "standardDeviation": 0.9445132413883325,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4537.282625886621,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "greedy",
+      "meanPosition": 16.65,
+      "standardDeviation": 1.0894228312566054,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4575.1892267900785,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "historical_schedule",
+      "meanPosition": 11.75,
+      "standardDeviation": 1.0699237552766379,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4549.276768839331,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "shaped",
+      "meanPosition": 17.966666666666665,
+      "standardDeviation": 1.4725357659224796,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4929.438891662755,
+      "meanPitStops": 1.6666666666666667,
+      "descriptiveRollouts": 60,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "unshaped",
+      "meanPosition": 14.466666666666667,
+      "standardDeviation": 1.7219093330987056,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4907.722107516342,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 60,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "fixed",
+      "meanPosition": 7.4,
+      "standardDeviation": 0.7539370349250519,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4872.873339762101,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "greedy",
+      "meanPosition": 16.6,
+      "standardDeviation": 0.8825799501580877,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4920.885570868989,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "historical_schedule",
+      "meanPosition": 14.7,
+      "standardDeviation": 0.8645047258706176,
+      "legalRate": 1.0,
+      "meanModeledRaceTimeSeconds": 4912.063303044907,
+      "meanPitStops": 1.0,
+      "descriptiveRollouts": 20,
+      "trainingSeeds": 0,
+      "scenariosPerSeed": 20
+    }
+  ],
+  "comparisons": [
+    {
+      "circuit": "Bahrain",
+      "method": "shaped",
+      "baseline": "fixed",
+      "meanDelta": 5.066666666666666,
+      "ci95": [
+        2.933333333333333,
+        8.4
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "shaped",
+      "baseline": "greedy",
+      "meanDelta": 7.816666666666666,
+      "ci95": [
+        5.616666666666666,
+        11.201249999999993
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "shaped",
+      "baseline": "historical_schedule",
+      "meanDelta": 6.866666666666667,
+      "ci95": [
+        4.6,
+        10.25
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "unshaped",
+      "baseline": "fixed",
+      "meanDelta": -1.5166666666666666,
+      "ci95": [
+        -2.5,
+        -0.4166666666666667
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "unshaped",
+      "baseline": "greedy",
+      "meanDelta": 1.2333333333333334,
+      "ci95": [
+        0.3,
+        2.4008333333333285
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "unshaped",
+      "baseline": "historical_schedule",
+      "meanDelta": 0.2833333333333333,
+      "ci95": [
+        -0.75,
+        1.5333333333333334
+      ],
+      "pValue": 0.5,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "shaped",
+      "baseline": "unshaped",
+      "meanDelta": 6.583333333333333,
+      "ci95": [
+        3.6166666666666667,
+        10.8
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Monza",
+      "method": "shaped",
+      "baseline": "fixed",
+      "meanDelta": 8.033333333333333,
+      "ci95": [
+        4.45,
+        10.3
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Monza",
+      "method": "shaped",
+      "baseline": "greedy",
+      "meanDelta": 0.9333333333333332,
+      "ci95": [
+        -2.65,
+        3.216666666666667
+      ],
+      "pValue": 0.75,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Monza",
+      "method": "shaped",
+      "baseline": "historical_schedule",
+      "meanDelta": 5.833333333333333,
+      "ci95": [
+        2.35,
+        8.1
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Monza",
+      "method": "unshaped",
+      "baseline": "fixed",
+      "meanDelta": 2.25,
+      "ci95": [
+        0.6,
+        3.683333333333333
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Monza",
+      "method": "unshaped",
+      "baseline": "greedy",
+      "meanDelta": -4.8500000000000005,
+      "ci95": [
+        -6.5,
+        -3.3995833333333354
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Monza",
+      "method": "unshaped",
+      "baseline": "historical_schedule",
+      "meanDelta": 0.050000000000000044,
+      "ci95": [
+        -1.60125,
+        1.5
+      ],
+      "pValue": 1.0,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Monza",
+      "method": "shaped",
+      "baseline": "unshaped",
+      "meanDelta": 5.783333333333334,
+      "ci95": [
+        3.95,
+        7.7512499999999935
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "shaped",
+      "baseline": "fixed",
+      "meanDelta": 10.566666666666666,
+      "ci95": [
+        9.35,
+        12.3
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "shaped",
+      "baseline": "greedy",
+      "meanDelta": 1.3666666666666665,
+      "ci95": [
+        0.25,
+        3.05
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "shaped",
+      "baseline": "historical_schedule",
+      "meanDelta": 3.266666666666667,
+      "ci95": [
+        2.0,
+        4.951249999999994
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "unshaped",
+      "baseline": "fixed",
+      "meanDelta": 7.066666666666666,
+      "ci95": [
+        5.75,
+        9.1
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "unshaped",
+      "baseline": "greedy",
+      "meanDelta": -2.1333333333333333,
+      "ci95": [
+        -3.5,
+        0.0
+      ],
+      "pValue": 0.5,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "unshaped",
+      "baseline": "historical_schedule",
+      "meanDelta": -0.2333333333333334,
+      "ci95": [
+        -1.5666666666666667,
+        1.8012499999999931
+      ],
+      "pValue": 1.0,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "shaped",
+      "baseline": "unshaped",
+      "meanDelta": 3.5,
+      "ci95": [
+        3.05,
+        4.1
+      ],
+      "pValue": 0.25,
+      "trainingSeeds": 3,
+      "scenariosPerSeed": 20,
+      "inferenceMethod": "Paired crossed bootstrap over training seeds and shared scenarios; two-sided sign-flip test of seed means",
+      "holmPValue": 1.0
+    }
+  ],
+  "limitations": [
+    "Already inspected development data; no untouched final holdout.",
+    "Three independent training seeds: the two-sided exact sign-flip p-value cannot be below 0.25.",
+    "Bootstrap intervals are exploratory with only three training seeds and are not multiplicity-adjusted.",
+    "Assumed field dynamics determine finishing position; historical schedules are replayed in the same twin.",
+    "No result here establishes superiority over the proprietary simulator or RSRL results in the ACM paper.",
+    "The old run used one-step targets and one update per episode; this run changes both, preventing isolated causal attribution.",
+    "Legal actions are constrained by inventory and terminal compound masks; legal rate is not evidence of unconstrained rule learning.",
+    "Uncorrected multi-step off-policy replay is an empirical approximation.",
+    "Online lap-pace adaptation is a separate forecasting experiment and was not integrated into these policy rollouts."
+  ]
+}

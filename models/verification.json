@@ -1,0 +1,21 @@
+{
+  "tests": 35,
+  "failures": 0,
+  "fresh_process_shap_error": 5.960464477539063e-08,
+  "exported_seed": 44,
+  "feature_count": 20,
+  "checkpoint_sha256": "ecc11d132a1fde90d1bf4dd98f53ed374e9bd64a532ababe174adc98fdf8cbb1",
+  "original_artifact_hashes_verified": true,
+  "training_snapshot_hashes_verified": true,
+  "all_final_checkpoint_hashes_verified": true,
+  "common_scenario_alignment_verified": true,
+  "legal_dqn_rollouts_verified": 1500,
+  "exported_policy_replay_verified": true,
+  "package_versions": {
+    "torch": "2.13.0",
+    "numpy": "2.4.6",
+    "gymnasium": "0.29.1",
+    "shap": "0.49.1",
+    "joblib": "1.5.3"
+  }
+}

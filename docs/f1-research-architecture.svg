@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Explainable F1 Pit-Strategy Research Architecture</title>
+  <desc id="desc">Six research modules: FastF1 processing and calibration, Gymnasium digital twin, PyTorch D3RQN-PER agent, paired evaluation, TimeSHAP and VIPER explainability, and the APEX dashboard. Arrows identify calibrated inputs, state and action feedback, experiment outputs, simulator clones, explanations, and benchmark reports.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#62748d"/></marker>
+    <style>
+      text {font-family: 'Segoe UI', Arial, sans-serif; fill:#203047}
+      .title {font-size:36px;font-weight:700;fill:#122138}
+      .subtitle {font-size:21px;fill:#5b6b80}
+      .heading {font-size:25px;font-weight:700;fill:white}
+      .tech {font-size:19px;font-weight:600}
+      .body {font-size:20px}
+      .small {font-size:17px;fill:#5b6b80}
+      .code {font-family:Consolas,monospace;font-size:17px;fill:#5b6b80}
+      .label {font-size:17px;font-weight:600;fill:#43546b}
+      .edge {fill:none;stroke:#62748d;stroke-width:2.5;marker-end:url(#arrow)}
+      .dash {stroke-dasharray:7 6}
+      .card {fill:#fff;stroke:#d7e0eb;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1800" height="1280" fill="#f3f6fa"/>
+  <text x="70" y="70" class="title">Explainable F1 Pit-Strategy Research Architecture</text>
+  <text x="70" y="108" class="subtitle">Six core modules · historical calibration → simulated strategy learning → evaluated and explained decisions</text>
+
+  <!-- Top row: calibration, simulation, learning -->
+  <rect x="70" y="170" width="500" height="370" rx="16" class="card"/>
+  <path d="M86 170H554Q570 170 570 186V230H70V186Q70 170 86 170" fill="#176e80"/>
+  <text x="94" y="208" class="heading">01  Data Processing &amp; Calibration</text>
+  <text x="94" y="265" class="tech">FastF1 · Pandas · NumPy · SciPy</text>
+  <text x="94" y="306" class="body">Historical laps, compounds, age and pit events</text>
+  <text x="94" y="341" class="body">Exact event identity; clean-lap filtering</text>
+  <text x="94" y="376" class="body">Race-level calibration / evaluation splits</text>
+  <text x="94" y="411" class="body">Fit pace, driver effects, degradation, pit loss</text>
+  <line x1="94" y1="439" x2="546" y2="439" stroke="#e0e6ee"/>
+  <text x="94" y="470" class="small">Outputs: race JSON, model parameters, hashes</text>
+  <text x="94" y="511" class="code">src/research/data.py</text>
+
+  <rect x="650" y="170" width="500" height="370" rx="16" class="card"/>
+  <path d="M666 170H1134Q1150 170 1150 186V230H650V186Q650 170 666 170" fill="#ad5b20"/>
+  <text x="674" y="208" class="heading">02  Open Race Digital Twin</text>
+  <text x="674" y="265" class="tech">Gymnasium · NumPy · calibrated pace</text>
+  <text x="674" y="306" class="body">22 features: lap, tyres, gaps, position, circuit</text>
+  <text x="674" y="341" class="body">Lap pace, pit loss and tyre inventory updates</text>
+  <text x="674" y="376" class="body">Legal-action mask; dry compound rules</text>
+  <text x="674" y="411" class="body">Terminal reward + optional potential shaping</text>
+  <line x1="674" y1="439" x2="1126" y2="439" stroke="#e0e6ee"/>
+  <text x="674" y="470" class="small">Field dynamics and alternative outcomes: simulated</text>
+  <text x="674" y="511" class="code">src/research/env.py</text>
+
+  <rect x="1230" y="170" width="500" height="370" rx="16" class="card"/>
+  <path d="M1246 170H1714Q1730 170 1730 186V230H1230V186Q1230 170 1246 170" fill="#6953a4"/>
+  <text x="1254" y="208" class="heading">03  Reinforcement Learning Agent</text>
+  <text x="1254" y="265" class="tech">PyTorch · D3RQN-PER</text>
+  <text x="1254" y="306" class="body">Encoder → LSTM → dueling value / advantage</text>
+  <text x="1254" y="341" class="body">Double DQN targets; legal Q-value selection</text>
+  <text x="1254" y="376" class="body">Prioritized full-episode replay; n-step returns</text>
+  <text x="1254" y="411" class="body">Four actions: stay / pit soft / medium / hard</text>
+  <line x1="1254" y1="439" x2="1706" y2="439" stroke="#e0e6ee"/>
+  <text x="1254" y="470" class="small">Outputs: checkpoints, configuration, learning history</text>
+  <text x="1254" y="511" class="code">src/research/agent.py</text>
+
+  <path d="M570 340H650" class="edge"/>
+  <text x="610" y="296" text-anchor="middle" class="label"><tspan x="610">Fitted</tspan><tspan x="610" dy="22">models</tspan></text>
+  <path d="M1150 292H1230" class="edge"/>
+  <text x="1190" y="247" text-anchor="middle" class="label"><tspan x="1190">State +</tspan><tspan x="1190" dy="21">mask</tspan></text>
+  <path d="M1230 388H1150" class="edge"/>
+  <text x="1190" y="368" text-anchor="middle" class="label">Action</text>
+  <path d="M1150 476H1230" class="edge"/>
+  <text x="1190" y="433" text-anchor="middle" class="label"><tspan x="1190">Reward</tspan><tspan x="1190" dy="21">+ done</tspan></text>
+
+  <!-- Inter-row paths -->
+  <path d="M1480 540V700" class="edge"/>
+  <text x="1500" y="603" class="label">Trained policies</text>
+  <text x="1500" y="630" class="small">Matched seeds and budgets</text>
+  <path d="M900 540V700" class="edge dash"/>
+  <text x="920" y="603" class="label">Clone simulator state</text>
+  <text x="920" y="630" class="small">For feasible action counterfactuals</text>
+  <text x="70" y="604" class="label">Experiment runner: src/research/experiment.py</text>
+  <text x="70" y="635" class="small">Coordinates twin rollouts, policy training and paired evaluation.</text>
+
+  <!-- Bottom row: presentation, explanation, evaluation -->
+  <rect x="70" y="700" width="500" height="380" rx="16" class="card"/>
+  <path d="M86 700H554Q570 700 570 716V760H70V716Q70 700 86 700" fill="#a3374d"/>
+  <text x="94" y="738" class="heading">06  Research Dashboard</text>
+  <text x="94" y="795" class="tech">React · TypeScript · Recharts</text>
+  <text x="94" y="836" class="body">Circuit and evaluation-split selection</text>
+  <text x="94" y="871" class="body">Benchmarks, uncertainty and convergence</text>
+  <text x="94" y="906" class="body">Pace forecasts and policy explanations</text>
+  <text x="94" y="941" class="body">Alternative outcomes and evidence downloads</text>
+  <line x1="94" y1="968" x2="546" y2="968" stroke="#e0e6ee"/>
+  <text x="94" y="999" class="small">Reads exported JSON; Python inference stays offline</text>
+  <text x="94" y="1040" class="code">telemetry-cloud/components/pitwall/</text>
+
+  <rect x="650" y="700" width="500" height="380" rx="16" class="card"/>
+  <path d="M666 700H1134Q1150 700 1150 716V760H650V716Q650 700 666 700" fill="#277962"/>
+  <text x="674" y="738" class="heading">05  Explainability</text>
+  <text x="674" y="795" class="tech">TimeSHAP · VIPER / DAGGER · scikit-learn</text>
+  <text x="674" y="836" class="body">Temporal feature and lap contributions</text>
+  <text x="674" y="871" class="body">Q-weighted, class-balanced surrogate trees</text>
+  <text x="674" y="906" class="body">Legal-action counterfactuals; shared randomness</text>
+  <text x="674" y="941" class="body">Per-action precision / recall / F1 and support</text>
+  <line x1="674" y1="968" x2="1126" y2="968" stroke="#e0e6ee"/>
+  <text x="674" y="999" class="small">Inputs: policy checkpoint, histories, cloned twin</text>
+  <text x="674" y="1040" class="code">src/research/explain.py</text>
+
+  <rect x="1230" y="700" width="500" height="380" rx="16" class="card"/>
+  <path d="M1246 700H1714Q1730 700 1730 716V760H1230V716Q1230 700 1246 700" fill="#326b9e"/>
+  <text x="1254" y="738" class="heading">04  Experiment &amp; Evaluation</text>
+  <text x="1254" y="795" class="tech">Paired rollouts · statistical reporting</text>
+  <text x="1254" y="836" class="body">Shaped / unshaped RL vs fixed / greedy / history</text>
+  <text x="1254" y="871" class="body">Position, legality, pit schedules and convergence</text>
+  <text x="1254" y="906" class="body">Bootstrap CIs; sign-flip tests; Holm correction</text>
+  <text x="1254" y="941" class="body">Pace MAE / RMSE; causal adaptation; holdout</text>
+  <line x1="1254" y1="968" x2="1706" y2="968" stroke="#e0e6ee"/>
+  <text x="1254" y="999" class="small">Outputs: paired outcomes, forecasts, reports</text>
+  <text x="1254" y="1040" class="code">src/research/experiment.py + reporting</text>
+
+  <path d="M1230 885H1150" class="edge"/>
+  <text x="1190" y="818" text-anchor="middle" class="label"><tspan x="1190">Policy +</tspan><tspan x="1190" dy="22">rollout</tspan><tspan x="1190" dy="22">context</tspan></text>
+  <path d="M650 885H570" class="edge"/>
+  <text x="610" y="841" text-anchor="middle" class="label"><tspan x="610">XAI</tspan><tspan x="610" dy="22">JSON</tspan></text>
+  <path d="M1480 1080V1132H320V1080" class="edge"/>
+  <rect x="663" y="1116" width="474" height="32" rx="8" fill="#f3f6fa"/>
+  <text x="900" y="1138" text-anchor="middle" class="label">Benchmark and forecast reports → exported JSON</text>
+
+  <rect x="70" y="1170" width="1660" height="72" rx="12" fill="#e5ebf3"/>
+  <text x="94" y="1199" class="label">Shared artifact contract · data/research/</text>
+  <text x="94" y="1225" class="small">Race JSON · calibration · checkpoints · raw outcomes · explanations · reports · SHA-256 provenance</text>
+  <text x="1710" y="1199" text-anchor="end" class="small">Solid arrows: data / control flow</text>
+  <text x="1710" y="1225" text-anchor="end" class="small">Dashed arrow: simulator dependency</text>
+</svg>

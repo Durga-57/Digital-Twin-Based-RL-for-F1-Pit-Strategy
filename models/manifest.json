@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "files": {
+    "calibration.json": "c2388f9f427afcb552f3047f0cf275933a893c416dda3c4a08d1c19cb09b939d",
+    "evaluation.json": "58120195d83064ae8003a0205241719caa1e3e0a20300e7ae724367f37217904",
+    "f1_dqn_model.pth": "ecc11d132a1fde90d1bf4dd98f53ed374e9bd64a532ababe174adc98fdf8cbb1",
+    "README.md": "d6bf6ced55d29612617a7f30efe5d4106903e60e14f9ee501ca34814d8f4a9b5",
+    "shap_background.npy": "697b6d32322a6c6d4ef77ab1e7b86aa455137bbc9792eb738daaf0563ea6a895",
+    "shap_explainer.joblib": "2236d8e1d9e2df3982765fec1a6e8c1495d4667c34efeaf96e9b70263cddfa2d",
+    "shap_verification.json": "9dbc4a29a79f472b05da771d8e6f7cdc70300dff63723af1d3ac538511fc5b92",
+    "training_background.npy": "fedaaa49d545da81e850e64e9616b7d6c1c399011cffe2dbbf501fe0a9e0f673",
+    "training_history.json": "be26faa9ee4135593159c39828321833d800f80beae5c94eb46db64397a204b8",
+    "training_metadata.json": "9837d333a95b8e8116913815477534e4eeee0bf73e137e966fd4025700103ae6",
+    "validation.json": "315348178de6439ef376a28c89689f3824a2d9017bb55703baf7826d3739cd38",
+    "verification.json": "f5e4b1baab58685d376fc0a2d0de9bdbe680509fbb9894d63981a9fae23b88a8",
+    "source\\engine\\calibration.py": "22af76c5dbafcccb9004c0c85b52b019790cd7c490d8f77c5377a497b6204637",
+    "source\\engine\\diagnose.py": "8a6e141a44e825878ad1423b10a6024b0e64154253a45f391fadc4d6c1eee28f",
+    "source\\engine\\f1_env.py": "43faa96944cfab41e607212b08f745e67677f3a7db2cb348ff6e6911e6757817",
+    "source\\engine\\research_env.py": "734ab7e41f289292ea17e0eb42a7768324fc97ef67cb609d1144efbae5fc47a1",
+    "source\\engine\\robust_rl.py": "a04f2ddce1f995d52a305c93f5b13f64132608e9a3667ee87290904f8bd75552",
+    "source\\engine\\train_rl.py": "bd2f61aa8e1369faa5b774f4e8f11f7e5d67b2713799f108f5e3d6c114671816",
+    "source\\src\\research\\data.py": "725c9c9d7e7b1e89a1334c9f2d62e7f0ceeb2db401eb744959eb4f5be77c9055",
+    "source\\src\\research\\env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8"
+  },
+  "verification": {
+    "tests": 35,
+    "failures": 0,
+    "fresh_process_shap_error": 5.960464477539063e-08,
+    "exported_seed": 44,
+    "feature_count": 20,
+    "checkpoint_sha256": "ecc11d132a1fde90d1bf4dd98f53ed374e9bd64a532ababe174adc98fdf8cbb1",
+    "original_artifact_hashes_verified": true,
+    "training_snapshot_hashes_verified": true,
+    "all_final_checkpoint_hashes_verified": true,
+    "common_scenario_alignment_verified": true,
+    "legal_dqn_rollouts_verified": 1500,
+    "exported_policy_replay_verified": true,
+    "package_versions": {
+      "torch": "2.13.0",
+      "numpy": "2.4.6",
+      "gymnasium": "0.29.1",
+      "shap": "0.49.1",
+      "joblib": "1.5.3"
+    }
+  }
+}

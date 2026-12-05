@@ -1,0 +1,289 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2022-Bahrain.json",
+      "bytes": 271736,
+      "sha256": "865dd4405934497067c5d6d9acba1b3e28e945176655174fc83dbc35ee634fb2",
+      "rows": 1125,
+      "eligibleRows": 838,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2022,
+      "sourceEventDate": null,
+      "split": "train",
+      "compounds": {
+        "SOFT": 460,
+        "MEDIUM": 288,
+        "HARD": 90
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2022-Silverstone.json",
+      "bytes": 196874,
+      "sha256": "c425dbecc6b12c42714d3dc3e47279ed982cb118190f53ee744ef9786469d402",
+      "rows": 815,
+      "eligibleRows": 654,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2022,
+      "sourceEventDate": null,
+      "split": "train",
+      "compounds": {
+        "MEDIUM": 337,
+        "HARD": 151,
+        "SOFT": 166
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2022-Monza.json",
+      "bytes": 234659,
+      "sha256": "30949a7601e3cf99f3104921a3e478cfe46b83f570003569aff50bac5887958f",
+      "rows": 971,
+      "eligibleRows": 730,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2022,
+      "sourceEventDate": null,
+      "split": "train",
+      "compounds": {
+        "SOFT": 143,
+        "MEDIUM": 339,
+        "HARD": 248
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2023-Bahrain.json",
+      "bytes": 254190,
+      "sha256": "102983b590eaeb8b60af4814b95841967d36d49188a89f486a499449bd6636f3",
+      "rows": 1056,
+      "eligibleRows": 889,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2023,
+      "sourceEventDate": null,
+      "split": "validation",
+      "compounds": {
+        "SOFT": 374,
+        "HARD": 507,
+        "MEDIUM": 8
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2023-Silverstone.json",
+      "bytes": 234765,
+      "sha256": "17be81a1cd10be0fc8c04340d960235bb4e31c896b47ba07d7f4cb4ab15a5663",
+      "rows": 971,
+      "eligibleRows": 782,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2023,
+      "sourceEventDate": null,
+      "split": "validation",
+      "compounds": {
+        "MEDIUM": 424,
+        "SOFT": 244,
+        "HARD": 114
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2023-Monza.json",
+      "bytes": 233506,
+      "sha256": "7c2558e91a2b920d0e254e9f001bf02f5b704fbd05e9f67b904bf0d6099b20ef",
+      "rows": 967,
+      "eligibleRows": 859,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2023,
+      "sourceEventDate": null,
+      "split": "validation",
+      "compounds": {
+        "MEDIUM": 388,
+        "HARD": 471
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2024-Bahrain.json",
+      "bytes": 271615,
+      "sha256": "4dcdd20a30c7f6545b6c31bb5fc87801d3f531ef82727236ff7980dd010d45a4",
+      "rows": 1129,
+      "eligibleRows": 987,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2024,
+      "sourceEventDate": "2024-03-02T00:00:00",
+      "split": "test",
+      "compounds": {
+        "SOFT": 258,
+        "HARD": 729
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2024-Silverstone.json",
+      "bytes": 234220,
+      "sha256": "58e166bebd5608195313bb6aac9f470c4e663f2809c60d52ab3a1ebfdd517395",
+      "rows": 961,
+      "eligibleRows": 643,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2024,
+      "sourceEventDate": "2024-07-07T00:00:00",
+      "split": "test",
+      "compounds": {
+        "MEDIUM": 449,
+        "SOFT": 156,
+        "HARD": 38
+      }
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\races\\2024-Monza.json",
+      "bytes": 243055,
+      "sha256": "d7c851d8c7b93327602860d7b711e8724eb7f29e04f3fa1e3e699597a48eb9be",
+      "rows": 1008,
+      "eligibleRows": 907,
+      "columns": [
+        "accurate",
+        "age",
+        "compound",
+        "driver",
+        "lap",
+        "pitIn",
+        "pitOut",
+        "status",
+        "stint",
+        "time"
+      ],
+      "year": 2024,
+      "sourceEventDate": "2024-09-01T00:00:00",
+      "split": "test",
+      "compounds": {
+        "MEDIUM": 226,
+        "HARD": 680,
+        "SOFT": 1
+      }
+    }
+  ],
+  "version": "72eae4566e9739710b8134046843f85e3ea448a6fdc22f644ac01cd1c79f0bee",
+  "rows": 9003,
+  "bytes": 2174620,
+  "eligibleBySplit": {
+    "train": 2222,
+    "validation": 2530,
+    "test": 2537
+  },
+  "paceFeatures": [
+    "intercept",
+    "soft",
+    "hard",
+    "soft_age",
+    "medium_age",
+    "hard_age",
+    "driver indicators"
+  ],
+  "paceTarget": "lap time seconds minus assumed fuel penalty",
+  "policyFeatures": [
+    "Race progress",
+    "Tyre age",
+    "Soft fitted",
+    "Medium fitted",
+    "Hard fitted",
+    "Soft used",
+    "Medium used",
+    "Hard used",
+    "Soft inventory",
+    "Medium inventory",
+    "Hard inventory",
+    "Position",
+    "Gap ahead",
+    "Gap behind",
+    "Gap to leader",
+    "Last lap / reference",
+    "Estimated degradation",
+    "Current safety car",
+    "Pit loss",
+    "Bahrain",
+    "Silverstone",
+    "Monza"
+  ],
+  "policyTarget": "Double-DQN Bellman return in calibrated simulator; no historical action labels",
+  "selection": "All eligible rows from all nine research race files; no sampling. 2024 is previously inspected, not a new prospective holdout."
+}

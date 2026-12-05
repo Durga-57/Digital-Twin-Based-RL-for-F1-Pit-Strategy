@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+.research {
+  --r-bg: #04090e;
+  --r-panel: #07121b;
+  --r-line: rgba(255, 255, 255, 0.08);
+  --r-muted: #4d748c;
+  --r-text: #d8edf6;
+  --r-mint: #00d4b4;
+  background: var(--r-bg);
+  color: var(--r-text);
+  min-height: 100vh;
+  padding-bottom: 68px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.research button, .research select { font: inherit; cursor: pointer; }
+.research button:disabled { opacity: .35; cursor: default; }
+.research button:focus-visible, .research select:focus-visible, .research input:focus-visible { outline: 2px solid var(--r-mint); outline-offset: 3px; }
+
+.r-top {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--r-line);
+  background: #020508;
+}
+
+.r-brand { display: flex; align-items: center; gap: 12px; }
+.r-brand svg { color: var(--r-mint); }
+.r-brand b { font-family: 'Rajdhani', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 3px; color: #ffffff; }
+.r-brand > span { font-family: 'Space Mono', monospace; font-size: 8px; max-width: 120px; line-height: 1.5; color: var(--r-muted); letter-spacing: 1.5px; }
+
+.r-status { margin-left: auto; color: var(--r-mint); font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; }
+.r-status > span { color: #8cb2c7; }
+.r-status i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--r-mint); margin-right: 8px; box-shadow: 0 0 8px var(--r-mint); }
+
+.r-top select {
+  background: #091824;
+  color: #d8edf6;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+}
+
+.r-top > strong { font-family: 'Rajdhani', sans-serif; font-size: 19px; font-weight: 600; color: #ffffff; }
+.r-top small { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--r-muted); }
+
+.r-nav { display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--r-line); gap: 20px; min-height: 44px; background: #07121b; }
+.r-nav button { color: #8cb2c7; font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 1.5px; padding: 13px 0; border: 0; border-bottom: 2px solid transparent; background: none; transition: all .2s; }
+.r-nav button.active { color: var(--r-mint); border-bottom-color: var(--r-mint); }
+.r-nav > span { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 9px; color: var(--r-muted); }
+
+.r-disclaimer { display: flex; align-items: center; gap: 10px; color: #e0c780; background: rgba(240, 180, 41, 0.05); padding: 8px 24px; font-family: 'Space Mono', monospace; font-size: 8.5px; border-bottom: 1px solid rgba(240, 180, 41, 0.15); }
+.r-disclaimer > span { color: #f0b429; letter-spacing: 1px; white-space: nowrap; font-weight: 700; }
+
+.r-workspace { padding: 16px 20px; display: grid; grid-template-columns: minmax(220px, .8fr) minmax(440px, 2fr) minmax(320px, 1.2fr); gap: 14px; align-items: start; }
+.r-panel { background: var(--r-panel); border: 1px solid var(--r-line); min-width: 0; border-radius: 4px; overflow: hidden; }
+.r-panel > header { min-height: 38px; border-bottom: 1px solid var(--r-line); padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #091824; }
+.r-panel h2 { font-family: 'Space Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 1.5px; margin: 0; color: #8cb2c7; }
+.r-panel header > span { color: var(--r-muted); font-family: 'Space Mono', monospace; font-size: 8px; text-align: right; }
+.r-center, .r-right { display: grid; gap: 14px; }
+
+.r-driver { margin: 18px 16px 0; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.r-driver > span { font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; color: var(--r-mint); letter-spacing: 2px; }
+.r-driver > strong { font-family: 'Rajdhani', sans-serif; font-size: 46px; font-weight: 700; line-height: 1; color: #ffffff; }
+.r-driver > small { color: var(--r-muted); font-family: 'Space Mono', monospace; font-size: 8.5px; margin-top: 4px; }
+.r-car { width: 90%; max-height: 290px; margin: 15px auto; }
+
+.r-state-grid { display: grid; grid-template-columns: 1fr 1fr; margin: 0 14px; border-top: 1px solid var(--r-line); }
+.r-state-grid > div { padding: 14px 4px; border-bottom: 1px solid var(--r-line); }
+.r-state-grid small { font-family: 'Space Mono', monospace; font-size: 7.5px; color: var(--r-muted); display: block; margin-bottom: 4px; letter-spacing: 1px; }
+.r-state-grid b { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 600; color: #ffffff; }
+.r-state-grid em { font-size: 9px; font-style: normal; color: var(--r-muted); font-family: 'Space Mono', monospace; }
+
+.r-note { color: var(--r-muted); font-family: 'Space Mono', monospace; font-size: 8.5px; line-height: 1.7; padding: 12px 14px; margin: 0; }
+.r-decision { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 16px; }
+.r-decision small { font-family: 'Space Mono', monospace; font-size: 8px; color: var(--r-muted); }
+.r-decision h1 { font-family: 'Rajdhani', sans-serif; font-size: 28px; letter-spacing: 1px; color: var(--r-mint); font-weight: 700; margin: 4px 0; }
+.r-badge { font-family: 'Space Mono', monospace; font-size: 8px; color: #00e5a0; border: 1px solid rgba(0, 229, 160, 0.3); background: rgba(0, 229, 160, 0.08); padding: 5px 8px; border-radius: 3px; }
+.r-badge.warning { color: #f0b429; border-color: rgba(240, 180, 41, 0.3); background: rgba(240, 180, 41, 0.08); }
+
+.r-q-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 0 14px; }
+.r-q-grid > div { background: #050d14; border: 1px solid var(--r-line); padding: 10px; border-radius: 3px; }
+.r-q-grid .selected { border-color: var(--r-mint); background: rgba(0, 212, 180, 0.08); }
+.r-q-grid span { font-family: 'Space Mono', monospace; font-size: 8px; color: #8cb2c7; }
+.r-q-grid b { display: block; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 21px; padding: 6px 0; color: #ffffff; }
+.r-q-grid small { font-family: 'Space Mono', monospace; font-size: 7px; color: var(--r-muted); }
+
+.r-meter { height: 3px; background: rgba(255, 255, 255, 0.06); margin: 2px 0 8px; border-radius: 2px; }
+.r-meter i { display: block; height: 100%; background: var(--r-mint); border-radius: 2px; }
+
+.r-timeline { display: flex; margin: 20px 16px 10px; gap: 2px; height: 32px; }
+.r-timeline button { flex: 1; min-width: 0; border: 0; background: #8cb2c7; color: #04090e; padding: 0; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 11px; }
+.r-timeline .soft { background: #e10600; color: #ffffff; }
+.r-timeline .medium { background: #ffd700; color: #04090e; }
+.r-timeline .hard { background: #f5f5f5; color: #04090e; }
+.r-timeline .current { outline: 2px solid white; outline-offset: 2px; }
+
+.r-table { width: 100%; border-collapse: collapse; text-align: left; font-family: 'Space Mono', monospace; font-size: 10px; }
+.r-table th { font-weight: 600; color: var(--r-muted); font-size: 8px; padding: 10px 14px; border-bottom: 1px solid var(--r-line); letter-spacing: 1px; }
+.r-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); color: #d8edf6; }
+.r-table .highlight { background: rgba(0, 212, 180, 0.1); color: #ffffff; }
+
+.r-playback {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  background: rgba(2, 5, 8, 0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--r-line);
+  height: 52px;
+}
+.r-playback button { padding: 6px; background: #091824; border: 1px solid var(--r-line); color: #8cb2c7; border-radius: 4px; }
+.r-playback button.r-play { background: var(--r-mint); color: #020508; border-color: var(--r-mint); }
+.r-playback > span { font-family: 'Space Mono', monospace; font-size: 8.5px; color: var(--r-muted); letter-spacing: 1px; }
+.r-playback input { flex: 1; accent-color: var(--r-mint); min-width: 50px; }
+.r-playback > b { font-family: 'Rajdhani', sans-serif; font-size: 16px; color: #ffffff; }

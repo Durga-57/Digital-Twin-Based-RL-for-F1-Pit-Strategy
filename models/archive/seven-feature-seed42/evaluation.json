@@ -1,0 +1,1726 @@
+{
+  "scope": "New simulator scenarios on training-calibrated races; not a held-out real-race test",
+  "independent_training_seeds": 1,
+  "results": [
+    {
+      "calibration_race": "2022-Bahrain+2023-Bahrain",
+      "methods": {
+        "agent": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 7,
+              "total_time": 5654.2315344037515,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                18,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 11,
+              "total_time": 5667.488481614639,
+              "legal": true,
+              "return_raw": 57.0,
+              "pit_laps": [
+                17,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 9,
+              "total_time": 5655.954548256759,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                19,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 10,
+              "total_time": 5667.357093893124,
+              "legal": true,
+              "return_raw": 157.0,
+              "pit_laps": [
+                18,
+                39
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 9,
+              "total_time": 5664.430141582146,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                19,
+                41
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 8,
+              "total_time": 5660.5589983951195,
+              "legal": true,
+              "return_raw": 457.0,
+              "pit_laps": [
+                19,
+                38
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 8,
+              "total_time": 5656.110443136772,
+              "legal": true,
+              "return_raw": 457.0,
+              "pit_laps": [
+                19,
+                37
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 9,
+              "total_time": 5662.145322319279,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                17,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 9,
+              "total_time": 5670.148622974615,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                17,
+                40
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 10,
+              "total_time": 5664.3838907273575,
+              "legal": true,
+              "return_raw": 157.0,
+              "pit_laps": [
+                17,
+                35
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 9.0,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        },
+        "fixed": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 7,
+              "total_time": 5651.677746507576,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 11,
+              "total_time": 5671.927688275705,
+              "legal": true,
+              "return_raw": 57.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 9,
+              "total_time": 5652.166619132104,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 11,
+              "total_time": 5670.957556940562,
+              "legal": true,
+              "return_raw": 57.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 7,
+              "total_time": 5660.411405502087,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 7,
+              "total_time": 5654.023687356349,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 8,
+              "total_time": 5656.112447063716,
+              "legal": true,
+              "return_raw": 457.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 9,
+              "total_time": 5666.777616747361,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 9,
+              "total_time": 5672.691590347361,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 11,
+              "total_time": 5667.0609046164545,
+              "legal": true,
+              "return_raw": 57.0,
+              "pit_laps": [
+                21
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 8.9,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        },
+        "greedy": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 7,
+              "total_time": 5652.316043652567,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 12,
+              "total_time": 5674.449307206889,
+              "legal": true,
+              "return_raw": 57.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 9,
+              "total_time": 5653.110468489291,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 11,
+              "total_time": 5671.165372222582,
+              "legal": true,
+              "return_raw": 57.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 7,
+              "total_time": 5660.036177384484,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 7,
+              "total_time": 5653.562326189831,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 8,
+              "total_time": 5657.216061508374,
+              "legal": true,
+              "return_raw": 457.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 10,
+              "total_time": 5667.136665996277,
+              "legal": true,
+              "return_raw": 157.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 9,
+              "total_time": 5671.418739957524,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 11,
+              "total_time": 5667.233843000901,
+              "legal": true,
+              "return_raw": 57.0,
+              "pit_laps": [
+                20
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 9.1,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        },
+        "planner": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 6,
+              "total_time": 5645.218889853598,
+              "legal": true,
+              "return_raw": 857.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 9,
+              "total_time": 5663.894104450828,
+              "legal": true,
+              "return_raw": 257.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 7,
+              "total_time": 5646.149863378365,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 10,
+              "total_time": 5662.3034514823885,
+              "legal": true,
+              "return_raw": 157.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 6,
+              "total_time": 5652.608527328659,
+              "legal": true,
+              "return_raw": 857.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 6,
+              "total_time": 5645.744933122997,
+              "legal": true,
+              "return_raw": 857.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 8,
+              "total_time": 5647.737671448149,
+              "legal": true,
+              "return_raw": 457.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 8,
+              "total_time": 5653.734649125261,
+              "legal": true,
+              "return_raw": 457.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 7,
+              "total_time": 5661.310262876881,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 7,
+              "total_time": 5656.217447611697,
+              "legal": true,
+              "return_raw": 657.0,
+              "pit_laps": [
+                13,
+                36
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 7.4,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        }
+      },
+      "paired": {
+        "fixed": {
+          "agent_minus_control_positions": [
+            0,
+            0,
+            0,
+            -1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            -1
+          ],
+          "mean_delta": 0.1,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        },
+        "greedy": {
+          "agent_minus_control_positions": [
+            0,
+            -1,
+            0,
+            -1,
+            2,
+            1,
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "mean_delta": -0.1,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        },
+        "planner": {
+          "agent_minus_control_positions": [
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            0,
+            1,
+            2,
+            3
+          ],
+          "mean_delta": 1.6,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        }
+      }
+    },
+    {
+      "calibration_race": "2022-Silverstone+2023-Silverstone",
+      "methods": {
+        "agent": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 14,
+              "total_time": 4882.24975070879,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                23,
+                46
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 20,
+              "total_time": 4957.799885580503,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                24,
+                36,
+                39,
+                40,
+                48
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 12
+            },
+            {
+              "seed": 5201502,
+              "position": 14,
+              "total_time": 4882.078641202295,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                23,
+                46
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 14,
+              "total_time": 4883.9160901747355,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                24,
+                52
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 10,
+              "total_time": 4862.79356420307,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                27
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 11,
+              "total_time": 4869.787725220656,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 14,
+              "total_time": 4882.191836749509,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                23,
+                50
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 11,
+              "total_time": 4869.200998727411,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 10,
+              "total_time": 4863.13966817738,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                28
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 11,
+              "total_time": 4873.173604187182,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 12.9,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        },
+        "fixed": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 10,
+              "total_time": 4862.498073020153,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 10,
+              "total_time": 4866.8934384160675,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 10,
+              "total_time": 4866.614132702444,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 10,
+              "total_time": 4867.15658748342,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 9,
+              "total_time": 4861.073039070278,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 9,
+              "total_time": 4861.840119278669,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 9,
+              "total_time": 4860.647416627821,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 11,
+              "total_time": 4867.314550208941,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 10,
+              "total_time": 4866.261199871528,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 11,
+              "total_time": 4871.211299263233,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 9.9,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        },
+        "greedy": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 12,
+              "total_time": 4872.3767801395325,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 12,
+              "total_time": 4875.440061167376,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 12,
+              "total_time": 4875.346257144469,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 12,
+              "total_time": 4875.442442797172,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 12,
+              "total_time": 4871.796089382655,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 12,
+              "total_time": 4872.544557145162,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 12,
+              "total_time": 4873.534017644698,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 12,
+              "total_time": 4872.692783347058,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 12,
+              "total_time": 4873.7938967818145,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 12,
+              "total_time": 4878.222253697955,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 12.0,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 1.0
+        },
+        "planner": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 10,
+              "total_time": 4862.498073020153,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 10,
+              "total_time": 4866.8934384160675,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 10,
+              "total_time": 4866.614132702444,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 10,
+              "total_time": 4867.15658748342,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 9,
+              "total_time": 4861.073039070278,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 9,
+              "total_time": 4861.840119278669,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 9,
+              "total_time": 4860.647416627821,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 11,
+              "total_time": 4867.314550208941,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 10,
+              "total_time": 4866.261199871528,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 11,
+              "total_time": 4871.211299263233,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                11
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 9.9,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        }
+      },
+      "paired": {
+        "fixed": {
+          "agent_minus_control_positions": [
+            4,
+            10,
+            4,
+            4,
+            1,
+            2,
+            5,
+            0,
+            0,
+            0
+          ],
+          "mean_delta": 3.0,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        },
+        "greedy": {
+          "agent_minus_control_positions": [
+            2,
+            8,
+            2,
+            2,
+            -2,
+            -1,
+            2,
+            -1,
+            -2,
+            -1
+          ],
+          "mean_delta": 0.9,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        },
+        "planner": {
+          "agent_minus_control_positions": [
+            4,
+            10,
+            4,
+            4,
+            1,
+            2,
+            5,
+            0,
+            0,
+            0
+          ],
+          "mean_delta": 3.0,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        }
+      }
+    },
+    {
+      "calibration_race": "2022-Monza+2023-Monza",
+      "methods": {
+        "agent": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 9,
+              "total_time": 4529.439016557283,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 7,
+              "total_time": 4519.6974525985415,
+              "legal": true,
+              "return_raw": 652.0,
+              "pit_laps": [
+                24
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 10,
+              "total_time": 4533.825963762061,
+              "legal": true,
+              "return_raw": 152.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 11,
+              "total_time": 4542.695970053144,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 9,
+              "total_time": 4534.770613083587,
+              "legal": true,
+              "return_raw": 252.0,
+              "pit_laps": [
+                28
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 7,
+              "total_time": 4512.4109344137105,
+              "legal": true,
+              "return_raw": 652.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 6,
+              "total_time": 4515.627867495622,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 12,
+              "total_time": 4547.985103191775,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                22,
+                35
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 13,
+              "total_time": 4546.7760213877,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                24,
+                39
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 6,
+              "total_time": 4515.249464295951,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                23
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 9.0,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        },
+        "fixed": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 5,
+              "total_time": 4506.561177491586,
+              "legal": true,
+              "return_raw": 1052.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 6,
+              "total_time": 4516.129183771814,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 6,
+              "total_time": 4509.323579113644,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 6,
+              "total_time": 4514.991779192056,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 6,
+              "total_time": 4512.533071591252,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 5,
+              "total_time": 4507.848903905746,
+              "legal": true,
+              "return_raw": 1052.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 6,
+              "total_time": 4511.803962636642,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 6,
+              "total_time": 4512.371732878728,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 6,
+              "total_time": 4515.859994533838,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 6,
+              "total_time": 4515.590446215169,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 5.8,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        },
+        "greedy": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 14,
+              "total_time": 4558.169378764483,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 17,
+              "total_time": 4576.563139451288,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 15,
+              "total_time": 4562.403841520047,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 18,
+              "total_time": 4577.491982577658,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 16,
+              "total_time": 4566.534901572458,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 15,
+              "total_time": 4562.241070764803,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 15,
+              "total_time": 4562.281767519688,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 17,
+              "total_time": 4573.448503641444,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 17,
+              "total_time": 4576.378869273261,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 16,
+              "total_time": 4570.467605470529,
+              "legal": true,
+              "return_raw": 52.0,
+              "pit_laps": [
+                52
+              ],
+              "final_lap_only_stop": true,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 16.0,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 1.0
+        },
+        "planner": {
+          "rows": [
+            {
+              "seed": 5201500,
+              "position": 5,
+              "total_time": 4506.561177491586,
+              "legal": true,
+              "return_raw": 1052.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201501,
+              "position": 6,
+              "total_time": 4516.129183771814,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201502,
+              "position": 6,
+              "total_time": 4509.323579113644,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201503,
+              "position": 6,
+              "total_time": 4514.991779192056,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201504,
+              "position": 6,
+              "total_time": 4512.533071591252,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201505,
+              "position": 5,
+              "total_time": 4507.848903905746,
+              "legal": true,
+              "return_raw": 1052.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201506,
+              "position": 6,
+              "total_time": 4511.803962636642,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201507,
+              "position": 6,
+              "total_time": 4512.371732878728,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201508,
+              "position": 6,
+              "total_time": 4515.859994533838,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            },
+            {
+              "seed": 5201509,
+              "position": 6,
+              "total_time": 4515.590446215169,
+              "legal": true,
+              "return_raw": 852.0,
+              "pit_laps": [
+                18
+              ],
+              "final_lap_only_stop": false,
+              "mask_changed_choices": 0
+            }
+          ],
+          "mean_position": 5.8,
+          "legal_rate": 1.0,
+          "final_lap_only_stop_rate": 0.0
+        }
+      },
+      "paired": {
+        "fixed": {
+          "agent_minus_control_positions": [
+            4,
+            1,
+            4,
+            5,
+            3,
+            2,
+            0,
+            6,
+            7,
+            0
+          ],
+          "mean_delta": 3.2,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        },
+        "greedy": {
+          "agent_minus_control_positions": [
+            -5,
+            -10,
+            -5,
+            -7,
+            -7,
+            -8,
+            -9,
+            -5,
+            -4,
+            -10
+          ],
+          "mean_delta": -7.0,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        },
+        "planner": {
+          "agent_minus_control_positions": [
+            4,
+            1,
+            4,
+            5,
+            3,
+            2,
+            0,
+            6,
+            7,
+            0
+          ],
+          "mean_delta": 3.2,
+          "meaning": "Negative favors agent; scenarios are not independent training seeds"
+        }
+      }
+    }
+  ],
+  "checkpoint_sha256": "1650bb9e7fe1c5304d24dbee957d7ca217e613ec6b1f75b52738005e0b623c6b"
+}

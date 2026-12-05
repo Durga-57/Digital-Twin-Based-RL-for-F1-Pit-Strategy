@@ -1,0 +1,10 @@
+|--- Tyre age <= 0.97
+|   |--- class: 0
+|--- Tyre age >  0.97
+|   |--- Hard fitted <= 0.50
+|   |   |--- Gap to leader <= 0.14
+|   |   |   |--- class: 3
+|   |   |--- Gap to leader >  0.14
+|   |   |   |--- class: 3
+|   |--- Hard fitted >  0.50
+|   |   |--- class: 1

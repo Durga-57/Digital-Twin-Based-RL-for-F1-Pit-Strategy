@@ -1,0 +1,813 @@
+PAGE 1
+Explainable Reinforcement Learning for
+Formula One Race Strategy
+Devin Thomas
+Department of Computing,
+Imperial College London, UK
+devin.thomas20@imperial.ac.uk
+Junqi Jiang
+Department of Computing,
+Imperial College London, UK
+junqi.jiang20@imperial.ac.uk
+Avinash Kori
+Department of Computing,
+Imperial College London, UK
+a.kori21@imperial.ac.uk
+Aaron Russo
+Mercedes-AMG PETRONAS F1 Team
+Brackley, UK
+arusso@mercedesamgf1.com
+Steffen Winkler
+Mercedes-AMG PETRONAS F1 Team
+Brackley, UK
+swinkler@mercedesamgf1.com
+Stuart Sale
+Mercedes-AMG PETRONAS F1 Team
+Brackley, UK
+ssale@mercedesamgf1.com
+Joseph McMillan
+Mercedes-AMG PETRONAS F1 Team
+Brackley, UK
+jmcmillan@mercedesamgf1.com
+Francesco Belardinelli
+Department of Computing,
+Imperial College London, UK
+francesco.belardinelli@imperial.ac.uk
+Antonio Rago∗
+Department of Computing,
+Imperial College London, UK
+a.rago@imperial.ac.uk
+Abstract
+In Formula One, teams compete to develop their cars and achieve
+the highest possible finishing position in each race. During a race,
+however, teams are unable to alter the car, so they must improve
+their cars’ finishing positions via race strategy, i.e. optimising their
+selection of which tyre compounds to put on the car and when to do
+so. In this work, we introduce a reinforcement learning model, RSRL
+(Race Strategy Reinforcement Learning), to control race strategies
+in simulations, offering a faster alternative to the industry standard
+of hard-coded and Monte Carlo-based race strategies. Controlling
+cars with a pace equating to an expected finishing position of P5.5
+(where P1 represents first place and P20 is last place), RSRL achieves
+an average finishing position of P5.33 on our test race, the 2023
+Bahrain Grand Prix, outperforming the best baseline of P5.63. We
+then demonstrate, in a generalisability study, how performance for
+one track or multiple tracks can be prioritised via training. Further,
+we supplement model predictions with feature importance, deci-
+sion tree-based surrogate models, and decision tree counterfactuals
+towards improving user trust in the model. Finally, we provide
+illustrations which exemplify our approach in real-world situations,
+drawing parallels between simulations and reality.
+CCS Concepts
+•Computing methodologies → Reinforcement learning.
+Keywords
+Reinforcement learning, explainable AI, Formula One, race strategy
+∗Corresponding author.
+This work is licensed under a Creative Commons Attribution 4.0 International License.
+SAC ’25, March 31-April 4, 2025, Catania, Italy
+© 2025 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-0629-5/25/03
+https://doi.org/10.1145/3672608.3707766
+ACM Reference Format:
+Devin Thomas, Junqi Jiang, Avinash Kori, Aaron Russo, Steffen Winkler,
+Stuart Sale, Joseph McMillan, Francesco Belardinelli, and Antonio Rago.
+2025. Explainable Reinforcement Learning for Formula One Race Strategy.
+In The 40th ACM/SIGAPP Symposium on Applied Computing (SAC ’25), March
+31-April 4, 2025, Catania, Italy. ACM, New York, NY, USA, Article 4, 8 pages.
+https://doi.org/10.1145/3672608.3707766
+1 Introduction
+Formula One (F1) is a class of motorsport, often described as its
+pinnacle, with the average annual cost of running a team in the
+hundreds of millions of pounds.1 Teams are thus in constant pursuit
+of the slightest gains in time, achieved by recruiting the best drivers
+and making their cars faster through ground-breaking engineering.
+Once a race begins, however, teams are unable to make changes
+to their cars or drivers but can optimise their selection of the tyre
+compounds used through the race. Tyresdegrade and become slower
+as they are used and the different tyre compounds are selected to
+provide a trade-off between speed and rate of tyre degradation.
+This optimisation problem is the crux of race strategy, which
+primarily consists of choosing which tyre compounds to select and
+when to make pitstops, i.e. leaving the race to change tyres. The
+optimal race strategies are far from simple, however, given that live
+race situations must be taken into account, and thus have become
+a critical factor in determining the cars’ finishing positions. This
+has been accentuated by F1’s move to a single tyre manufacturer
+for all teams, rather than multiple competing tyre manufacturers,
+which has levelled the playing field between teams and increased
+the importance of their strategic decisions.2
+Currently, teams decide on candidate strategies before a race,
+doing their best to account for live situations which may occur such
+as safety cars, i.e. periods where the cars must drive slower due to
+1https://www.forbes.com/sites/csylt/2020/01/14/red-bull-reveals-how-much-it-
+really-costs-to-run-an-f1-team/
+2https://www.autosport.com/f1/news/why-tyre-wars-have-largely-become-a-thing-
+of-the-past-in-motorsport/10526870/
+1090
+PAGE 2
+SAC ’25, March 31-April 4, 2025, Catania, Italy D. Thomas et al.
+unsafe conditions on the track. They then run Monte Carlo simu-
+lations to test these different candidate strategies.345 By running
+millions of race simulations, teams are able to understand how well
+these strategies perform. However, this method is time-consuming,
+computationally expensive and mentally laborious since teams must
+first decide on the candidate strategies and then wait for simulation
+results. Additionally, since these strategies are pre-defined, they are
+unable to dynamically account for live race situations. Further, the
+methods for obtaining them do not readily explain their outputs.
+In this work, we deploy reinforcement learning (RL) models in
+F1 race strategy, capitalising on their potential in real-time strategy
+applications, such as Go [22], Atari games [19], Starcraft [25] and
+Dota 2 [4]. We adapt and deploy an RL architecture for this task,
+demonstrating our approach’s potential with a Monte Carlo race
+simulator of the Mercedes-AMG PETRONAS Formula One Team.
+Further, we deploy explainable AI (XAI) techniques (see [1] for a
+recent overview), to provide reasoning for the optimised strategies
+towards improving race strategists’ trust in the models.
+Concretely, we make the following contributions:
+●We introduce a flexible, extensible and portable architecture
+for real-time application of RL to F1 race strategy, allowing
+for training and deployment with different data sources;
+●We present RSRL (Race Strategy Reinforcement Learning),
+an RL model which outperforms baseline models in selecting
+race strategies for the 2023 Bahrain Grand Prix;
+●In a generalisability study, we show how performance for
+one track or multiple tracks can be prioritised via training;
+●We supplement RSRL with three XAI techniques to explain
+its decisions, both in simulations and live races;
+●We provide illustrations showing how RSRL replicates real-
+world strategic decisions made by strategists in live races.
+2 Background and Related Work
+RL. First, we give a brief overview of the RL model used in the
+paper. Q-learning is an off-policy Temporal Difference (TD) control
+method that uses a behavioural policy to control the exploration of
+the environment, whilst the target policy is updated. Actions are
+selected based on their respective Q-values – the value of taking the
+action in the current state. Meanwhile, adeep Q-network (DQN) [18]
+is an RL agent that combines Q-Learning with a deep convolutional
+neural network. A DQN works by minimising the TD error, given
+the weights of the DQN. Finally, the deep recurrent Q-network
+(DRQN) [9], builds upon the DQN by utilising a recurrent neural
+network to predict the Q-values instead of a regular convolutional
+neural network. In doing so, the model utilises previous states in its
+understanding and predictions of the current state, unlike the DQN
+which only considers the current state. The DRQN was found to
+parallel the performance of the traditional DQN and outperforms
+it in the Atari games Frostbite and Double Dunk [9].
+RL in Motorsport. Many motorsport categories other than
+F1, such as Formula E, WEC, Indycar and GT Racing, also require
+effective race strategies. Within Formula E, Liu et al. [14, 15] explore
+3https://www.oracle.com/customers/red-bull-racing-case-study/
+4https://www.mercedesamgf1.com/news/web-exclusive-q-and-a-with-rosie-wait
+5https://www.autosport.com/f1/news/how-red-bull-comes-up-with-the-perfect-
+strategy-for-verstappen-and-perez/10619624/
+race strategy using distributed deep deterministic policy gradients,
+neural networks and Monte Carlo Tree Search.
+In GT Racing, Boettinger and Klotz [ 5] implement a DQN to
+optimise strategy decisions over a limited action space. They find
+that a baseline Q-Learning model is significantly beaten by the DQN
+model. Meanwhile, Wurman et al. [
+26] employ a quantile regression
+soft actor-critic model to drive GT cars in the Gran Turismo game.
+Their model outperformed the world’s top drivers and demonstrated
+driving strategies such as different corner overtakes, highlighting
+its ability to learn human behaviours.
+In F1, Heilmeier et al. [11] introduce a virtual strategy engineer
+comprising two separate neural networks that predict whether or
+not a pitstop is taken based on given race inputs. They discuss as
+future work the possibility of taking an RL-based approach, as we
+introduce in this paper.
+Finally, Heine and Thraves [12] explore race strategy through
+dynamic programming (DP) and later incorporate random events
+such as safety car periods through stochastic DP. They find that
+both models can be solved to optimality. The DP approach allows
+the answering of questions such as “If there is a safety car period in
+the current lap, is it worth making a pit stop?" and “If yes, which tyre
+compound should we change to?". Comparatively, the stochastic
+DP approach considers delaying pitstops in favour of benefiting
+from future safety car periods, which improves upon the DP model
+when randomness is increased during simulations.
+None of the works mentioned here, in F1 or otherwise, apply RL,
+coupled with explainability techniques, to optimise race strategy.
+XAI for RL. XAI has gained prominence due to the growing
+role of AI in society, and thus, it is increasingly important that
+humans comprehend the predictions made by these systems. Milani
+et al. [
+17] give a useful review of different explainability techniques
+and present a novel taxonomy. Methods such as DAGGER [20],
+VIPER [2], and PIRL [24] convert RL policies into interpretable
+formats such as decision trees, whereas reward decomposition [23]
+is used to decompose the rewards into a set of additive terms with
+semantic meaning. Some methods directly generate explanations.
+For example, natural language explanations employed by Hayes and
+Shah [
+10] utilise templates for the agent to fill in. Saliency maps are
+also used by Greydanus et al. [8], though they have been considered
+insufficient for explaining RL due to the subjective conclusions that
+can be drawn from their explanations [17].
+As for the methods we use in this paper, we first note that
+SHAP [16] is a method to explain individual predictions based
+on Shapley values [21]. SHAP explains the prediction of an instance
+by computing the contribution of each feature to the prediction
+using computed Shapley values. TimeSHAP was then introduced by
+Bento et al. [3] and extends the use of Shapley values into sequential
+domains. TimeSHAP is a model-agnostic recurrent explainer that
+can compute feature-level attributions, highlighting the importance
+of features of the current time step to a prediction.
+Another method we use isVIPER [2], animitation learning method
+that builds upon the data aggregation method of DAGGER [20]. As
+a surrogate model, VIPER builds decision trees that closely mimic
+the behaviour of a pre-trained oracle. VIPER leverages the fact that
+the cumulative reward of each state-action pair is provided along
+with the optimal action, thus producing decision tree policies that
+are an order of magnitude smaller than those learned by DAGGER.
+1091
+PAGE 3
+Explainable Reinforcement Learning for Formula One Race Strategy SAC ’25, March 31-April 4, 2025, Catania, Italy
+Finally, Carreira-Perpiñán and Hada [6] generate counterfactuals
+for decision trees by constructing a linear programming problem,
+selecting the leaf node with the least distance to the current data
+point. For the distance function, the ℓ2 distance can be used to
+encourage changing all features, whilst the ℓ1 distance encourages
+the fewest number of features to be changed.
+To exhibit a broad range of XAI approaches in this setting, we
+use TimeSHAP, VIPER and decision tree counterfactuals in this
+paper, and leave other deployments of XAI to future work.
+3 Race Strategy Reinforcement Learning
+We now cover the architecture and implementation of our approach.
+3.1 Problem Formalisation
+State Space. Selecting the state space, 𝒮, is critical to ensure
+that the model can execute successful strategies without being
+overloaded with features. The chosen features are outlined in Table
+1. It should be noted that there are three tyre compounds used:
+soft, medium and hard. The soft tyres are initially the fastest but
+they wear down and become slower more quickly than the other
+tyres. On the other hand, the hard tyres are longer-lasting but
+slow, whilst the medium tyres give a compromise between the
+two. Meanwhile, the deployment of RL introduces a new challenge
+in data preprocessing since we do not have a predefined training
+dataset that dictates the limits of each feature. Theoretically, some
+features have no limit in their values. For instance, the gap to
+the leader
+𝑠𝑔𝑙, i.e. the time in seconds between the leader of the
+race and RSRL’s car, can be arbitrarily large if the driver takes
+a pitstop every lap, subsequently making them fall further and
+further back from the leader. We thus created a dataset with value
+ranges determined by observations from a reasonable number of
+simulations to estimate their working ranges. From this set of values,
+we created custom scaling functions that linearly scale each feature.
+Action Space. At each lap, RSRL decides whether to change
+the tyres by executing a pitstop. Subsequently, the action space
+at any timestep, 𝑡, consists of four actions, 𝑎𝑡 ∈ no pit, pit soft,
+pit medium, pit hard , representing taking no pitstop or taking a
+pitstop to one of the three tyre compounds, respectively. The tyre
+that the model begins the race on is chosen by the Monte Carlo
+race simulator. Furthermore, the number of times each action can
+be selected during a race simulation is limited, since the available
+number of each tyre compound is specified in the F1 regulations.
+Reward Function. Rewards of 1 are given for normal steps
+where the model progresses to the next lap. This can be done by not
+pitting, or by taking the first valid pitstop (i.e. a pitstop to a different
+tyre, a requirement in F1). A penalty of−10 is given for extraneous
+pitstops beyond the first valid pitstop. A terminal reward is also
+given based on the final finishing position which equates to 100
+times the points the driver would receive in F1 for finishing in that
+position, where the points for P1 to P10 are 25, 18, 15, 12, 10, 8, 6,
+4, 2, 1, respectively, and 0 for P11 to P20. For example, a P1 finish
+rewards 2500 points. By giving a reward of 1 for normal steps, the
+model maximises its total reward by ensuring it steps through to
+6The car physically in front on the track may not be the car ahead in the positions
+due to overlapping. For example, a car may be in P20 ahead of another in P1 which is
+about to overlap it. This also applies to cars behind if they have been overlapped.
+the end. When the model fails a simulation, such as taking a pitstop
+to a tyre that is not available, it is penalised heavily with−1000, as
+in [5]. Reward shaping is not used in the reward function because it
+is inherently difficult in this context. This is because we are unable
+to determine midway through a race whether a decision was good
+or not. Instead, we only know if a strategy was good at the end of
+a race when we discover the final finishing position. The reward
+function at any timestep 𝑡, 𝑅𝑡 , is formally defined below, where
+𝑃 = (︀25, 18, 15, 12, 10, 8, 6, 4, 2, 1⌋︀:
+𝑅𝑡 =
+)︀⌉︀⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀⌋︀
+⌉︀⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀
+⌉︀]︀
+−1000 if 𝑎𝑡 = pit soft ∧¬𝑠𝑡
+𝑠𝑜 𝑓 𝑡
+−1000 if 𝑎𝑡 = pit medium∧¬𝑠𝑡
+𝑚𝑒𝑑𝑖𝑢𝑚
+−1000 if 𝑎𝑡 = pit hard∧¬𝑠𝑡
+ℎ𝑎𝑟𝑑
+−1000 if 𝑠𝑡
+𝑡𝑒𝑟𝑚𝑖𝑛𝑎𝑙 ∧¬𝑠𝑡
+𝑣 𝑓
+−10 if 𝑎𝑡 ≠no pit ∧𝑠𝑡
+𝑣 𝑓
+100∗𝑃(︀𝑠𝑡𝑝𝑜𝑠 −1⌋︀if 𝑠𝑡𝑝𝑜𝑠 ≤10∧𝑠𝑡
+𝑡𝑒𝑟𝑚𝑖𝑛𝑎𝑙
+0 if 𝑠𝑡𝑝𝑜𝑠 > 10∧𝑠𝑡
+𝑡𝑒𝑟𝑚𝑖𝑛𝑎𝑙
+1 otherwise
+In developing RSRL, we considered various architectures. The
+original DQN was motivated by Boettinger and Klotz’s [5] approach.
+However, this model does not effectively capture the nature of par-
+tial observability whereby the agent only receives partial obser-
+vations of the underlying state space. Consequently, we decided
+to utilise the DRQN architecture as outlined by Hausknecht and
+Stone [9]. We motivate this architecture through its ability to cap-
+ture temporal dynamics which are important in this setting. For
+example, the model needs to understand whether it is catching the
+car ahead or falling behind it. This same issue motivated Heilmeier
+et al. [11] to introduce new features representing these dynamics.
+3.2 System Architecture
+The design of the system architecture lends itself well to many
+features and is illustrated in Figure 1. Central to the training loop
+is the black-box Monte Carlo race simulator. Since it handles pro-
+prietary data definitions, it is important to abstract our state and
+action space away from these definitions. By defining a custom
+UnifiedRaceState and UnifiedRaceStrategy classes with a trans-
+lator layer in between, the model maintains its interoperability with
+the race simulator and decouples RSRL from the black-box. Further-
+more, the translator layer improves portability, allowing for the use
+of different data sources such as live race data or the F1 23 game.
+By creating a similar translator layer to convert live race data into
+the UnifiedRaceState, the model can be trained using the Monte
+Carlo race simulator, but deployed during a race. Such a method
+is currently not employed in industry, which defaults to the hard-
+coded race strategies. Portability with different data sources also en-
+ables the ability to refine the model using different information. For
+example, the model can be fine-tuned using the Driver-In-The-Loop
+Simulator to produce feasible strategies depending on a driver’s
+racing style. The definition of theUnifiedRaceStrategy class also
+allows us to flexibly change the definition of a ‘race strategy’ in the
+future, without significantly changing existing components. This
+could include the addition of other variables, e.g. target lap times
+or engine modes. Implementing the RL model using an interface,
+similarly, allows the substitution of different model architectures
+1092
+PAGE 4
+SAC ’25, March 31-April 4, 2025, Catania, Italy D. Thomas et al.
+Table 1: The variables used in the reward function and the state space provided to the RL model, after data normalisation.
+One-hot encoding is used for all Enums and Boolean types. Data normalisation was applied by generating a dataset of likely
+values, running many simulations and applying linear scaling with clipping. Features labelled with * are not provided as an
+input to the model, but are used in the reward function.
+State Space, 𝒮 Type Possible Values Description
+*Terminal (𝑠𝑡𝑒𝑟𝑚𝑖𝑛𝑎𝑙 ) Boolean True, False Whether or not the state is terminal.
+Track (𝑠𝑡𝑟 𝑎𝑐𝑘) Track Enum of all tracks The track on which the race is taking place.
+Safety Car (𝑠𝑠𝑐 ) SafetyCarStatus Full, Virtual, None Whether or not the safety car is deployed, and to what level.
+*Position (𝑠𝑝𝑜𝑠 ) Ordinal [1, ..., 20] The current position of the car being controlled.
+Scaled Position (𝑠𝑠𝑝𝑜𝑠 ) Continuous [0, 1] Linear scaling and clipping of 𝑠𝑝𝑜𝑠 .
+Race Progress (𝑠𝑟 𝑝) Continuous [0, 1] The current percentage of the race completed.
+Current Tyre (𝑠𝑡 𝑦𝑟𝑒 ) TyreCompound Soft, Medium, Hard The current tyre compound fitted to the car being controlled.
+*Tyre Degradation (𝑠𝑡𝑑 ) Continuous [?, ?] The time loss per lap due to the wear on the tyres for the car being controlled.
+Scaled Tyre Degradation (𝑠𝑠𝑡𝑑 ) Continuous [0, 1] Linear scaling and clipping of 𝑠𝑡𝑑
+Soft Available (𝑠𝑠𝑜 𝑓 𝑡 ) Boolean True, False Whether or not the soft tyre is available to pit onto.
+Medium Available (𝑠𝑚𝑒𝑑𝑖𝑢𝑚 ) Boolean True, False Whether or not the medium tyre is available to pit onto.
+Hard Available (𝑠ℎ𝑎𝑟𝑑 ) Boolean True, False Whether or not the hard tyre is available to pit onto.
+*Gap Ahead (𝑠𝑔𝑎) Continuous [?, ?] How many seconds the car positionally ahead of the car being controlled is.6
+Scaled Gap Ahead (𝑠𝑠𝑔𝑎) Continuous [-1, 1] Linear scaling and clipping of 𝑠𝑔𝑎
+*Gap Behind (𝑠𝑔𝑏) Continuous [?, ?] How many seconds the car positionally behind the car being controlled is.
+Scaled Gap Behind (𝑠𝑠𝑔𝑏) Continuous [-1, 1] Linear scaling and clipping of 𝑠𝑔𝑏
+*Gap to Leader (𝑠𝑔𝑙) Continuous [?, ?] How many seconds the car in the lead is ahead of the car being controlled.
+Scaled Gap to Leader (𝑠𝑠𝑔𝑙 ) Continuous [-1, 1] Linear scaling and clipping of 𝑠𝑔𝑙
+Last Lap to Reference (𝑠𝑙𝑙𝑟 ) Continuous [0, 2] Ratio of the last lap time to a reference lap time.
+Valid Finish (𝑠𝑣 𝑓 ) Boolean True, False Whether or not the car being controlled can currently finish the race.
+Figure 1: The system architecture implemented utilises abstraction to provide future flexibility, extensibility and portability. It
+allows for the substitution of different data sources for model prediction and the modification of race states and strategies.
+and encourages the exploration of different approaches to find the
+best solution for each application of our approach.
+4 Evaluation
+In this section, we evaluate the performance of RSRL, analyse how
+well it generalises and examine the fidelity and comprehensibility
+of the implemented XAI techniques.
+4.1 Model Performance
+To test the performance of a trained RSRL model, we take random
+seeds and run identical Monte Carlo simulations for RSRL and two
+baselines, namely a Fixed Strategy baseline and the industry state-
+of-the-art (SOTA) model provided by Mercedes, and compare their
+results. To begin with, we start with one track for both training and
+testing: Bahrain 2023 with a driver with a pace equivalent to an
+expected finish of P5.5 (i.e. in the third fastest team for Bahrain).7
+The Fixed Strategy model randomly employs one of the possible
+strategies defined on the F1 website for the 2023 Bahrain Grand
+Prix.8 Mercedes’ SOTA model is based on a probabilistic model
+using heuristics in its decision-making, but is treated as a black-
+box.
+Through testing, we found that the best-performing version of
+RSRL for the 2023 Bahrain Grand Prix achieved an average finishing
+7We leave assessing RSRL when trained on different drivers to future work.
+8https://www.formula1.com/en/latest/article/strategy-guide-what-are-the-possible-
+race-strategies-for-the-2023-bahrain.1nYrqBvGh8pZs9z6anDCdi
+1093
+PAGE 5
+Explainable Reinforcement Learning for Formula One Race Strategy SAC ’25, March 31-April 4, 2025, Catania, Italy
+Table 2: Final hyperparameters chosen for RSRL.
+Hyperparameter Final Value
+Epsilon 1
+Epsilon Decay 0.999
+Minimum Epsilon 0.005
+Gamma 0.99
+Learning Rate 0.001
+Weight Decay 0.001
+Replay Buffer Size 1000
+Episodes to Update Target 100
+Figure 2: Average finishing positions for Mercedes’ SOTA
+model, RSRL, and the Fixed Strategy model.
+position of P5.33 over 1920 simulations, whilst the Fixed Strategy
+model and Mercedes’ SOTA model achieved P5.63 and P5.86 respec-
+tively. It is important to note that whilst this appears to be a small
+improvement, there is a limit to the performance due to the simula-
+tions. For example, it is impossible to consistently finish P1 with the
+stochasticity of the race simulator and the modelled performance of
+the car. Improving upon both the Fixed Strategy and SOTA models
+thus demonstrates a significant achievement. Figure 2 demonstrates
+the improved performance of RSRL over Mercedes’ and the Fixed
+Strategy models. The final hyperparameters selected for RSRL are
+listed in Table 2.
+4.2 Generalisability
+To understand how well RSRL performs when trained across a
+different number of tracks, we trained three separate instances on
+1, 2 and 9 tracks, named RSRL-1, RSRL-2 and RSRL-9, respectively.
+The training tracks represent a variety of expected strategies and
+exhibit diverse track characteristics. To determine how well these
+models generalise, we tested each trained model on the tracks that
+they had and had not seen. Each model was tested approximately
+900 times per track. Table 3 shows the average finishing positions.
+It can be seen that the models trained on a few tracks, RSRL-1
+and RSRL-2, finish on average 0.93 and 1.77 positions ahead of
+the SOTA model respectively when tested on their training tracks.
+However, they finish 6.40 and 4.01 positions behind when tested on
+their unseen tracks. Comparatively, RSRL-9, finishes 0.87 positions
+behind the Mercedes’ SOTA model on its training tracks, but 0.21
+positions ahead for the unseen tracks. These results demonstrate
+how models can be trained to complete multiple races, improving
+the generalisability of race strategies, but at the cost of performance
+when they are trained in the same time frame.
+As a qualitative assessment, we analyse the resulting tyre strate-
+gies of the three models and compare them with the tyre strategies
+taken by the Mercedes’ SOTA model and two of the pre-defined
+strategies employed by the Fixed Strategy model. Strategies are
+written in a shortened form where S[10, 20]M indicates a Soft-
+Medium strategy with the pitstop occurring between laps 10 and 20.
+In this analysis, we look for reasonable strategies, i.e. those with:
+●between one and three pitstops;
+●a harder compound being used for more laps than a softer
+compound; and
+●visual similarity to or a better average finishing position
+(listed in Table 3) than Mercedes’ SOTA or the Fixed Strategy
+models.
+1-Track Model. For RSRL-1, we note how the strategy taken for
+Japan (its only training track) is a relatively reasonable M[16,22]S
+strategy, seen in Figure 3 though the soft tyre is used for longer than
+the medium. However, the model successfully employs a one-stop
+strategy, similar to Fixed Strategy 2. From Table 3, we see how this
+strategy outperforms the Fixed Strategy model, finishing an average
+of 1.97 positions ahead. The model struggles with the Abu Dhabi
+and Mexico tracks, where the strategies chosen are not reasonable.
+For instance, in Abu Dhabi, seen in Figure 3, the chosen strategy
+is M[38,39]S[41]S[42]S, which finishes on average 8.5 positions
+behind Mercedes’ SOTA model.
+2-Track Model.RSRL-2 similarly demonstrates reasonable strate-
+gies for its training tracks, Japan and Bahrain. The M[17,20]H strat-
+egy from Japan reflects the S[18,25]H strategy from the Fixed Strat-
+egy 2 model. Analogously to RSRL-1, it produces mixed results on
+the unseen tracks, with unreasonable strategies being used in the
+Mexico race, i.e. M[3]S[44]H[46]M, as shown in Figure 3. Compared
+to the other models’ strategies, RSRL-2 takes too many pitstops,
+performs the worst of all the models, and finishes on average 9.54
+positions behind Mercedes’ SOTA model.
+9-Track Model. RSRL-9 demonstrates reasonable strategies
+across all of the races. Notably, we see how strategies for the Abu
+Dhabi, Japan, Mexico and Saudi Arabia races all resemble strategies
+employed by Mercedes’ SOTA model and the Fixed Strategies. How-
+ever, this model demonstrates a very wide window for its pitstop for
+the Abu Dhabi race. Its lack of precision results in its poorer aver-
+age finishing position, being 4.01 positions behind Mercedes’ SOTA
+model, but still ahead of RSRL-1 and RSRL-2. RSRL-9 is the only
+model to outperform Mercedes’ SOTA model in Hungary, select-
+ing a one-stop strategy compared to the Mercedes SOTA model’s
+two-stop, and finishes on average 0.1 positions ahead.
+4.3 Explanations
+To evaluate the efficacy of the explanations, we undertake (high-
+level) assessments of their fidelity, i.e. how closely the explanations
+replicate the models, and comprehensibility, i.e. how comprehen-
+sible the explanations are to users. To demonstrate the use of the
+1094
+PAGE 6
+SAC ’25, March 31-April 4, 2025, Catania, Italy D. Thomas et al.
+Table 3: Average finishing position for each model when tested across 14 tracks. These tracks are: JAPAN, BAHRAIN,
+AZERBAIJAN, GREAT BRITAIN, HUNGARY, ITALY, SINGAPORE, QATAR, ABU DHABI, SPAIN, SAUDI ARABIA, AUSTRIA,
+MEXICO, and USA. The underlined font represents tracks in each of the RL models’ training data, and the bold font highlights
+the best-performing model for each track.
+Models JPN BHR AZE GBR HUN ITA SGP QAT ABU SPN SAU AUT MEX USA Average
+RSRL-1 4.45 9.62 12.33 6.09 12.29 16.25 5.29 8.12 15.75 5.57 6.77 8.29 8.33 6.75 8.99
+RSRL-2 3.75 6.47 15.33 15.67 8.83 13.50 4.33 18.00 13.75 2.50 9.25 13.60 13.50 12.00 10.75
+RSRL-9 4.94 6.45 7.36 6.07 4.23 10.96 4.02 3.96 11.26 3.06 6.83 6.06 4.36 2.71 5.88
+Fixed Strategy 6.42 5.63 9.67 7.07 6.05 7.96 3.60 6.63 7.95 6.65 6.33 6.02 6.07 2.22 6.31
+Mercedes SOTA 6.22 5.86 6.95 5.00 4.33 9.01 3.88 2.93 7.25 2.87 6.44 7.77 3.96 3.02 5.39
+Figure 3: The most common tyre strategies generated by each generalisability model, Mercedes’ SOTA model, and two of the
+fixed strategies from the Fixed Strategy model for the Abu Dhabi, Japan, Mexico and Saudi Arabia Grands Prix. The black ‘Pit
+Window’ represents an average period in which a pitstop is executed.
+explanations in practice, we also exemplify how each of the expla-
+nations highlights the motivations behind the decisions of RSRL
+(from Section 4.1) in a race simulation. To do so, we analyse RSRL’s
+decision of no pit on lap 10 of the 2023 Bahrain Grand Prix.
+TimeSHAP Feature Importance. To determine the fidelity
+of the feature importance, we measure the Mean Absolute Error
+(MAE) for 100 timesteps across 10 simulations. RSRL achieved an
+average error of 124.39. Compared to the maximum reward of 2500,
+this represents a 5% normalised MAE, demonstrating that the im-
+portance values are accurate and consistent with the actual rewards,
+thus reducing the likelihood of large errors when predicting the
+feature importance.
+Feature importance is easy to comprehend, whereby larger bars
+are considered more important to a model’s predictions. Even with-
+out explicit SHAP values, it is trivial to understand the importance
+of each feature to the other features [13].
+A feature importance plot for lap 10 of the 2023 Bahrain Grand
+Prix is presented in Figure 4 indicating how RSRL is looking towards
+the car ahead, evidenced by the dominant Gap Ahead. The Lap
+Number plot is the most influential, indicating how RSRL is looking
+towards its expected pit window since observing the lap number
+informs RSRL of when to pit.
+9These feature names have been reverted from their scaled counterparts that are passed
+into the model. For example, Gap Ahead is displayed, compared to Scaled Gap Ahead
+which is used by the model. These feature names have been swapped for clarity.
+Figure 4: The feature importance for RSRL on lap 10 of the
+2023 Bahrain Grand Prix. 9
+VIPER Decision Tree Surrogate Model. The fidelity of the
+VIPER decision tree surrogate model is demonstrated with a confu-
+sion matrix generated from 100 random simulations, seen in Table 4.
+We note that the accuracy is 0.926, however, there are considerably
+more no pit decisions being taken through the 100 simulations. The
+F1 score of 0.910 represents a good balance between precision and
+recall, indicating that RSRL is good at identifying both positive and
+negative cases for each class. Furthermore, Figure 5 depicts the
+change in testing accuracy of the VIPER model over 50 iterations
+1095
+PAGE 7
+Explainable Reinforcement Learning for Formula One Race Strategy SAC ’25, March 31-April 4, 2025, Catania, Italy
+Table 4: Confusion matrix for the VIPER-trained decision
+tree of the best-trained model for predicted labels: no pit, pit
+soft, pit medium and pit hard.
+Predicted Label
+np ps pm ph
+True
+Label
+np 4699 9 10 62
+ps 55 0 1 2
+pm 55 0 6 0
+ph 180 4 0 39
+Figure 5: Accuracy during training and testing of 50 iterations
+of VIPER decision trees. Each iteration covers all previous
+data points queried from the oracle (the best RSRL model),
+up to 26,714 in iteration 50.
+Figure 6: Accuracy of VIPER decision tree testing with differ-
+ent maximum node depths.
+during training. A peak testing accuracy of 0.97 is achieved against
+the oracle, supporting the strong fidelity of the model.
+Trained decision trees vary in comprehensibility depending on
+their depth. In [ 2], the authors generate trees with hundreds of
+nodes which becomes very difficult to comprehend. From depth
+testing the tree, we found that a maximum depth of 4 to 6 maintains
+good accuracy and looks to be sufficiently comprehensible. Figure 6
+demonstrates how we reach a plateau around this range. However,
+with a larger input state space, this value is likely to increase as the
+tree has to split the dataset even further to achieve high accuracy.
+Looking at the decision path for the no pit decision on lap 10
+of the 2023 Bahrain Grand Prix (Table 5), we see that predictions
+are influenced by the tyres, race progress and the gaps. Similarly
+Table 5: Decision Tree Path of the VIPER decision tree for
+RSRL on Lap 10 of the 2023 Bahrain Grand Prix, resulting in
+its predicted no pit decision. Features with * have had their
+scaling inversed for clarity.10
+Formal Definition Natural Language Translation
+¬{︃𝑠𝑡 𝑦𝑟𝑒 = Hard}︃ No Hard
+𝑠𝑡𝑑 ≤2.560 *Tyre Degradation≤2.560
+𝑠𝑟𝑝 ≤0.263 Race Progress≤0.263
+𝑠𝑔𝑙 ≤35.550 *Gap To Leader≤35.550
+𝑠𝑔𝑎 > 4.560 *Gap Ahead> 4.560
+𝑠𝑔𝑏 > 1.740 *Gap Behind> 1.740
+𝑠𝑔𝑏 > 1.800 *Gap Behind> 1.800
+𝑠𝑙𝑙𝑟 ≤1.016 Last Lap To Reference≤1.016
+𝑠𝑔𝑏 ≤6.390 *Gap Behind≤6.390
+𝑠𝑡𝑑 > 0.860 *Tyre Degradation> 0.860
+𝑠𝑔𝑏 > 0.300 *Gap Behind> 0.300
+to the feature importance, we see that the race progress being less
+than 26% (15 laps) is an important factor. The first node decision
+on the current fitted tyre indicates how the model has different
+strategies based on the starting tyre, which is randomly chosen
+by the race simulator. The last lap to reference,
+𝑠𝑙𝑙𝑟 feature value
+being≤1.016 indicates that the decision tree is also looking at the
+lap times, making its decision based on whether or not the current
+tyres begin slowing down significantly.
+Decision Tree Counterfactuals. To measure the fidelity of
+counterfactuals, we examine the proximity of generated counter-
+factuals to the original instance by counting the number of feature
+changes required to reach alternate decisions. By changing fewer
+features, the counterfactual demonstrates high fidelity because it
+suggests that the counterfactual closely aligns with the model’s
+decision boundaries and feature importance. Taking 100 random
+simulations, and computing the closest counterfactual for a random
+alternate action, the average number of features requiring changing
+for the closest counterfactual was 1.630 whilst the average distance
+was 0.069. These low figures represent how these counterfactuals
+are sufficiently close to the real prediction, only requiring small but
+critical changes to result in a different action. This is in line with
+Molnar and Dandl’s [7] criteria for good counterfactuals, whereby
+they must be diverse and contain likely features.
+Decision Tree Counterfactuals are presented in a textual format,
+listing exactly what changes are required to predict the alternate
+action. By demonstrating to the user exactly what changes are
+required, we posit that they are reasonably comprehensible to users.
+On lap 10 of the 2023 Bahrain Grand Prix, the explanations show
+what it would take for us to take an early pitstop, i.e. converting
+to a strategy with an extra pitstop. Looking at a hypothetical pit
+soft decision, the counterfactual tells us that we need to complete
+4.503 more laps. Interestingly, this would take us to lap 14, the lap
+on which the (real-world) race winner Max Verstappen pitted for
+soft tyres in the 2023 Bahrain Grand Prix.
+10These feature names have been reverted to their unscaled counterparts for clarity
+and a better understanding of the model’s decisions. For example, Gap To Leader >
+35.550 means that the decision at this node was taken based on whether or not the
+leader was more than 35.550 seconds ahead.
+1096
+PAGE 8
+SAC ’25, March 31-April 4, 2025, Catania, Italy D. Thomas et al.
+5 Conclusions and Future Work
+We have introduced RSRL, an RL model for F1 Race Strategy. RSRL
+achieves an average finishing position of P5.33, outperforming the
+Fixed Strategy Model’s P5.63 and Mercedes’ SOTA model’s P5.86 at
+the 2023 Bahrain Grand Prix. Generalisability testing highlighted
+how when more tracks are used in training, the model performs
+worse on seen tracks due to a lack of state space exploration, but bet-
+ter on unseen tracks. Finally, we concluded that the explainability
+methods support RSRL’s predictions and help to explain its deci-
+sions, as evident through our examples. Drawing parallels between
+the simulations and real-world phenomena with these explanations
+indicates how these models are deployable in practice. This work
+also extends beyond F1, providing a framework for implementing
+portable and extendable RL systems through an abstraction archi-
+tecture and deploying methods for explaining RSRL’s decisions in
+real-time strategy applications.
+This work opens up numerous avenues for future work, not
+least controlling multiple cars to explore cooperative strategies
+presents an interesting venture towards discovering new strategies.
+Additionally, we would like to to improve strategy predictions based
+on a driver’s driving style by fine-tuning models to suggest tailored
+and personalised strategies. Finally, given that we have shown what
+can be achieved in learning these strategies from scratch, we would
+like to improve this process by incorporating human-in-the-loop
+feedback processes to utilise race strategists’ priceless expertise.
+Acknowledgements
+The research described in this paper was partially supported by the
+EPSRC (grant number EP/X015823/1).
+References
+[1]
+Sajid Ali, Tamer Abuhmed, Shaker H. Ali El-Sappagh, Khan Muhammad,
+Jose Maria Alonso-Moral, Roberto Confalonieri, Riccardo Guidotti, Javier Del
+Ser, Natalia Díaz Rodríguez, and Francisco Herrera. 2023. Explainable Artificial
+Intelligence (XAI): What we know and what is left to attain Trustworthy Artificial
+Intelligence. Inf. Fusion 99 (2023), 101805. https://doi.org/10.1016/J.INFFUS.2023.
+101805
+[2] Osbert Bastani, Yewen Pu, and Armando Solar-Lezama. 2018. Verifiable
+Reinforcement Learning via Policy Extraction. In NeurIPS. 2499–2509. https://
+proceedings.neurips.cc/paper/2018/hash/e6d8545daa42d5ced125a4bf747b3688-
+Abstract.html
+[3] João Bento, Pedro Saleiro, André Ferreira Cruz, Mário A. T. Figueiredo, and
+Pedro Bizarro. 2021. TimeSHAP: Explaining Recurrent Models through Sequence
+Perturbations. In KDD. 2565–2573. https://doi.org/10.1145/3447548.3467166
+[4] Christopher Berner, Greg Brockman, Brooke Chan, Vicki Cheung, Przemys-
+law Debiak, Christy Dennison, David Farhi, Quirin Fischer, Shariq Hashme,
+Christopher Hesse, Rafal Józefowicz, Scott Gray, Catherine Olsson, Jakub Pa-
+chocki, Michael Petrov, Henrique Pondé de Oliveira Pinto, Jonathan Raiman,
+Tim Salimans, Jeremy Schlatter, Jonas Schneider, Szymon Sidor, Ilya Sutskever,
+Jie Tang, Filip Wolski, and Susan Zhang. 2019. Dota 2 with Large Scale
+Deep Reinforcement Learning. CoRR abs/1912.06680 (2019). arXiv:1912.06680
+http://arxiv.org/abs/1912.06680
+[5] Max Boettinger and David Klotz. 2023. Mastering Nordschleife - A com-
+prehensive race simulation for AI strategy decision-making in motorsports.
+CoRR abs/2306.16088 (2023). https://doi.org/10.48550/ARXIV.2306.16088
+arXiv:2306.16088
+[6] Miguel Á. Carreira-Perpiñán and Suryabhan Singh Hada. 2021. Counterfactual
+Explanations for Oblique Decision Trees: Exact, Efficient Algorithms. In AAAI.
+6903–6911. https://doi.org/10.1609/AAAI.V35I8.16851
+[7] Susanne Dandl, Christoph Molnar, Martin Binder, and Bernd Bischl. 2020. Multi-
+Objective Counterfactual Explanations. In PPSN. 448–469. https://doi.org/10.
+1007/978-3-030-58112-1_31
+[8] Samuel Greydanus, Anurag Koul, Jonathan Dodge, and Alan Fern. 2018. Visualiz-
+ing and Understanding Atari Agents. In PMLR. 1792–1801. https://proceedings.
+mlr.press/v80/greydanus18a.html
+[9] Matthew J. Hausknecht and Peter Stone. 2015. Deep Recurrent Q-Learning for
+Partially Observable MDPs. In AAAI Fall Symposia. 29–37. http://www.aaai.org/
+ocs/index.php/FSS/FSS15/paper/view/11673
+[10] Bradley Hayes and Julie A. Shah. 2017. Improving Robot Controller Transparency
+Through Autonomous Policy Explanation. In HRI. 303–312. https://doi.org/10.
+1145/2909824.3020233
+[11] Alexander Heilmeier, André Thomaser, Michael Graf, and Johannes Betz. 2020.
+Virtual Strategy Engineer: Using Artificial Neural Networks for Making Race
+Strategy Decisions in Circuit Motorsport. Applied Sciences (2020). https://api.
+semanticscholar.org/CorpusID:228907155
+[12] Oscar F. Carrasco Heine and Charles Thraves. 2023. On the optimization of pit
+stop strategies via dynamic programming. Central Eur. J. Oper. Res. 31, 1 (2023),
+239–268. https://doi.org/10.1007/S10100-022-00806-4
+[13] Anahid N. Jalali, Bernhard Haslhofer, Simone Kriglstein, and Andreas Rauber.
+2023. Predictability and Comprehensibility in Post-Hoc XAI Methods: A User-
+Centered Analysis. CoRR abs/2309.11987 (2023). https://doi.org/10.48550/ARXIV.
+2309.11987 arXiv:2309.11987
+[14] Xuze Liu and Abbas Fotouhi. 2020. Formula-E race strategy development using
+artificial neural networks and Monte Carlo tree search. Neural Comput. Appl. 32,
+18 (2020), 15191–15207. https://doi.org/10.1007/S00521-020-04871-1
+[15] Xuze Liu, Abbas Fotouhi, and Daniel J. Auger. 2021. Formula-E race strategy
+development using distributed policy gradient reinforcement learning. Knowl.
+Based Syst. 216 (2021), 106781. https://doi.org/10.1016/J.KNOSYS.2021.106781
+[16] Scott M. Lundberg and Su-In Lee. 2017. A Unified Approach to Interpreting
+Model Predictions. In NeurIPS. 4765–4774. https://proceedings.neurips.cc/paper/
+2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html
+[17] Stephanie Milani, Nicholay Topin, Manuela Veloso, and Fei Fang. 2024. Explain-
+able Reinforcement Learning: A Survey and Comparative Review. ACM Comput.
+Surv. 56, 7 (2024), 168:1–168:36. https://doi.org/10.1145/3616864
+[18] Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex Graves, Ioannis
+Antonoglou, Daan Wierstra, and Martin A. Riedmiller. 2013. Playing Atari
+with Deep Reinforcement Learning. CoRR abs/1312.5602 (2013). arXiv:1312.5602
+http://arxiv.org/abs/1312.5602
+[19] Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei A. Rusu, Joel Veness,
+Marc G. Bellemare, Alex Graves, Martin A. Riedmiller, Andreas Fidjeland, Georg
+Ostrovski, Stig Petersen, Charles Beattie, Amir Sadik, Ioannis Antonoglou, Helen
+King, Dharshan Kumaran, Daan Wierstra, Shane Legg, and Demis Hassabis. 2015.
+Human-level control through deep reinforcement learning. Nat. 518, 7540 (2015),
+529–533. https://doi.org/10.1038/NATURE14236
+[20] Stéphane Ross, Geoffrey J. Gordon, and Drew Bagnell. 2011. A Reduction of
+Imitation Learning and Structured Prediction to No-Regret Online Learning. In
+AISTATS. 627–635. http://proceedings.mlr.press/v15/ross11a/ross11a.pdf
+[21] Lloyd S Shapley. 1953. A Value for n-Person Games. InContributions to the Theory
+of Games II, Harold W. Kuhn and Albert W. Tucker (Eds.). Princeton University
+Press, Princeton, 307–317.
+[22] David Silver, Aja Huang, Chris J. Maddison, Arthur Guez, Laurent Sifre, George
+van den Driessche, Julian Schrittwieser, Ioannis Antonoglou, Vedavyas Pan-
+neershelvam, Marc Lanctot, Sander Dieleman, Dominik Grewe, John Nham,
+Nal Kalchbrenner, Ilya Sutskever, Timothy P. Lillicrap, Madeleine Leach, Koray
+Kavukcuoglu, Thore Graepel, and Demis Hassabis. 2016. Mastering the game of
+Go with deep neural networks and tree search. Nat. 529, 7587 (2016), 484–489.
+https://doi.org/10.1038/NATURE16961
+[23] Harm van Seijen, Mehdi Fatemi, Romain Laroche, Joshua Romoff, Tavian
+Barnes, and Jeffrey Tsang. 2017. Hybrid Reward Architecture for Reinforce-
+ment Learning. In NIPS. 5392–5402. https://proceedings.neurips.cc/paper/2017/
+hash/1264a061d82a2edae1574b07249800d6-Abstract.html
+[24] Abhinav Verma, Vijayaraghavan Murali, Rishabh Singh, Pushmeet Kohli, and
+Swarat Chaudhuri. 2018. Programmatically Interpretable Reinforcement Learning.
+In ICML. 5052–5061. http://proceedings.mlr.press/v80/verma18a.html
+[25] Oriol Vinyals, Igor Babuschkin, Wojciech M. Czarnecki, Michaël Mathieu, Andrew
+Dudzik, Junyoung Chung, David H. Choi, Richard Powell, Timo Ewalds, Petko
+Georgiev, Junhyuk Oh, Dan Horgan, Manuel Kroiss, Ivo Danihelka, Aja Huang,
+Laurent Sifre, Trevor Cai, John P. Agapiou, Max Jaderberg, Alexander Sasha
+Vezhnevets, Rémi Leblond, Tobias Pohlen, Valentin Dalibard, David Budden, Yury
+Sulsky, James Molloy, Tom Le Paine, Çaglar Gülçehre, Ziyu Wang, Tobias Pfaff,
+Yuhuai Wu, Roman Ring, Dani Yogatama, Dario Wünsch, Katrina McKinney,
+Oliver Smith, Tom Schaul, Timothy P. Lillicrap, Koray Kavukcuoglu, Demis
+Hassabis, Chris Apps, and David Silver. 2019. Grandmaster level in StarCraft
+II using multi-agent reinforcement learning. Nat. 575, 7782 (2019), 350–354.
+https://doi.org/10.1038/S41586-019-1724-Z
+[26] Peter R. Wurman, Samuel Barrett, Kenta Kawamoto, James MacGlashan, Kaushik
+Subramanian, Thomas J. Walsh, Roberto Capobianco, Alisa Devlic, Franziska
+Eckert, Florian Fuchs, Leilani Gilpin, Piyush Khandelwal, Varun Raj Kompella,
+HaoChih Lin, Patrick MacAlpine, Declan Oller, Takuma Seno, Craig Sherstan,
+Michael D. Thomure, Houmehr Aghabozorgi, Leon Barrett, Rory Douglas, Dion
+Whitehead, Peter Dürr, Peter Stone, Michael Spranger, and Hiroaki Kitano. 2022.
+Outracing champion Gran Turismo drivers with deep reinforcement learning.
+Nat. 602, 7896 (2022), 223–228. https://doi.org/10.1038/S41586-021-04357-7
+1097

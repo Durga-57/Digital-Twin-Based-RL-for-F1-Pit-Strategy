@@ -1,0 +1,1558 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   PITWALL · Formula 1 Digital Twin Systems Inspector
+   Aerospace-Grade Mission Control Design System — v3.0
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens ─────────────────────────────────────────────────────────── */
+.dt-root {
+  --dt-bg-deep:    #020508;
+  --dt-bg:         #04090e;
+  --dt-bg-raised:  #07121b;
+  --dt-surface:    #091824;
+  --dt-surface-2:  #0d2130;
+  --dt-surface-3:  #122a3d;
+
+  --dt-border:     rgba(255, 255, 255, 0.065);
+  --dt-border-2:   rgba(255, 255, 255, 0.11);
+  --dt-border-3:   rgba(255, 255, 255, 0.18);
+
+  --dt-text:       #d8edf6;
+  --dt-text-2:     #8cb2c7;
+  --dt-text-3:     #4d748c;
+  --dt-text-dim:   #2c4f64;
+
+  --dt-team:       var(--team-color, #00d4b4);
+  --dt-accent:     var(--team-color, #00d4b4);
+  --dt-accent-dim: color-mix(in srgb, var(--dt-accent) 14%, transparent);
+  --dt-accent-glow: color-mix(in srgb, var(--dt-accent) 45%, transparent);
+
+  --dt-green:      #00e5a0;
+  --dt-yellow:     #f0b429;
+  --dt-red:        #ff4d4d;
+  --dt-purple:     #ae8fff;
+  --dt-blue:       #5cb8ff;
+
+  --font-ui:       'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono:     'Space Mono', 'Consolas', monospace;
+  --font-header:   'Rajdhani', 'Space Grotesk', sans-serif;
+
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  background: var(--dt-bg-deep);
+  color: var(--dt-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Atmospheric telemetry grid background */
+.dt-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, color-mix(in srgb, var(--dt-accent) 7%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(92, 184, 255, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   1. MASTER TOP COMMAND BAR
+══════════════════════════════════════════════════════ */
+.dt-top-command-bar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(2, 5, 8, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-brand-suite {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dt-logo-bar {
+  width: 4px;
+  height: 24px;
+  background: var(--dt-accent);
+  box-shadow: 0 0 12px var(--dt-accent-glow);
+  transform: skew(-15deg);
+  border-radius: 1px;
+}
+
+.dt-brand-titles b {
+  font-family: var(--font-header);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #ffffff;
+  display: block;
+  line-height: 1;
+}
+
+.dt-brand-titles span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--dt-text-3);
+  text-transform: uppercase;
+}
+
+/* Console Switcher Navigation */
+.dt-console-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid var(--dt-border);
+}
+
+.dt-console-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--dt-text-3);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.dt-console-tabs button:hover {
+  color: var(--dt-text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dt-console-tabs button.active {
+  color: #ffffff;
+  background: var(--dt-surface-2);
+  border-color: var(--dt-border-2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.dt-console-tabs button.active svg {
+  color: var(--dt-accent);
+}
+
+/* Top Session Info */
+.dt-top-session-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dt-session-clock {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.dt-session-clock small {
+  display: block;
+  font-size: 7px;
+  color: var(--dt-text-dim);
+  letter-spacing: 1.5px;
+}
+
+.dt-session-clock b {
+  font-family: var(--font-header);
+  font-size: 16px;
+  color: var(--dt-text-2);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.dt-driver-tag {
+  padding-left: 12px;
+  border-left: 3px solid;
+  text-align: left;
+}
+
+.dt-driver-tag small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+}
+
+.dt-driver-tag b {
+  font-family: var(--font-header);
+  font-size: 14px;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* ══════════════════════════════════════════════════════
+   2. SECONDARY CONTROLS & TELEMETRY UPLINK HEADER
+══════════════════════════════════════════════════════ */
+.dt-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--dt-bg-raised);
+  border-bottom: 1px solid var(--dt-border);
+  position: relative;
+  z-index: 10;
+}
+
+.dt-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Styled telemetry select dropdowns */
+.dt-controls select {
+  appearance: none;
+  -webkit-appearance: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234d748c'/%3E%3C/svg%3E") no-repeat right 12px center,
+    var(--dt-surface);
+  color: var(--dt-text-2);
+  border: 1px solid var(--dt-border-2);
+  padding: 6px 32px 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  min-width: 160px;
+}
+
+.dt-controls select:hover {
+  border-color: var(--dt-border-3);
+  color: #ffffff;
+  background-color: var(--dt-surface-2);
+}
+
+.dt-controls select:focus-visible {
+  outline: none;
+  border-color: var(--dt-accent);
+  box-shadow: 0 0 0 2px var(--dt-accent-dim);
+}
+
+.dt-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dt-telemetry-ping {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.dt-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dt-text-dim);
+  transition: all 0.4s;
+}
+
+.dt-live-dot.live {
+  background: var(--dt-green);
+  box-shadow: 0 0 8px var(--dt-green), 0 0 16px rgba(0, 229, 160, 0.4);
+  animation: dt-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dt-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.7; transform: scale(1.15); }
+}
+
+.dt-live-btn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--dt-green);
+  border: 1px solid color-mix(in srgb, var(--dt-green) 30%, transparent);
+  background: color-mix(in srgb, var(--dt-green) 8%, transparent);
+  padding: 5px 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.dt-live-btn:hover {
+  background: color-mix(in srgb, var(--dt-green) 18%, transparent);
+  border-color: var(--dt-green);
+}
+
+.dt-paused .dt-live-btn {
+  color: var(--dt-text-3);
+  border-color: var(--dt-border);
+  background: transparent;
+}
+
+/* ══════════════════════════════════════════════════════
+   3. LAP SCROLLER & PROGRESSION STRIP
+══════════════════════════════════════════════════════ */
+.dt-lap-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  height: 44px;
+  background: var(--dt-bg-raised);
+  border-bottom: 1px solid var(--dt-border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--dt-text-3);
+  position: relative;
+  z-index: 5;
+}
+
+.dt-lap-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dt-lap-controls button {
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-border);
+  color: var(--dt-text-2);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dt-lap-controls button:hover:not(:disabled) {
+  border-color: var(--dt-accent);
+  color: #ffffff;
+}
+
+.dt-lap-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.dt-lap-bar input[type=range] {
+  flex: 1;
+  height: 4px;
+  min-width: 100px;
+  accent-color: var(--dt-accent);
+  cursor: pointer;
+}
+
+.dt-lap-bar strong {
+  font-family: var(--font-header);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.dt-compound-badge {
+  border: 1px solid;
+  padding: 3px 10px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.dt-pit-window-tag {
+  font-size: 8.5px;
+  color: var(--dt-yellow);
+  letter-spacing: 1px;
+  background: rgba(240, 180, 41, 0.08);
+  border: 1px solid rgba(240, 180, 41, 0.25);
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.dt-circuit-tag {
+  font-size: 9px;
+  color: var(--dt-text-3);
+  letter-spacing: 2.5px;
+  white-space: nowrap;
+  padding-left: 16px;
+  border-left: 1px solid var(--dt-border);
+}
+
+/* ══════════════════════════════════════════════════════
+   4. MAIN WORKSPACE GRID
+══════════════════════════════════════════════════════ */
+.dt-workspace {
+  display: grid;
+  grid-template-columns: 240px 1fr 370px;
+  gap: 0;
+  flex: 1;
+  align-items: stretch;
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared Panel Header */
+.dt-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  min-height: 38px;
+  border-bottom: 1px solid var(--dt-border);
+  background: var(--dt-bg-raised);
+}
+
+.dt-panel-header h2 {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--dt-text-2);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.dt-panel-header > span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════
+   5. LEFT COLUMN: DRIVER DYNAMICS
+══════════════════════════════════════════════════════ */
+.dt-gauges {
+  border-right: 1px solid var(--dt-border);
+  display: flex;
+  flex-direction: column;
+  background: var(--dt-bg);
+}
+
+.dt-speed-big {
+  padding: 20px 20px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dt-speed-big span {
+  font-family: var(--font-header);
+  font-size: 68px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -3px;
+  line-height: 0.9;
+}
+
+.dt-speed-big em {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--dt-text-3);
+  letter-spacing: 2px;
+  font-family: var(--font-mono);
+}
+
+.dt-gear-big {
+  padding: 6px 20px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dt-gear-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  letter-spacing: 2px;
+}
+
+.dt-gear-num {
+  font-family: var(--font-header);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--dt-accent);
+  line-height: 1;
+  text-shadow: 0 0 20px var(--dt-accent-glow);
+}
+
+.dt-shift-lights {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.dt-shift-lights span {
+  width: 5px;
+  height: 14px;
+  border-radius: 1px;
+  transition: all 0.2s;
+}
+
+/* Micro Gauge Rows */
+.dt-gauges-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--dt-border);
+  border-bottom: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+}
+
+.dt-micro-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dt-micro-gauge small {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+}
+
+.dt-micro-gauge b {
+  font-family: var(--font-header);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.dt-gauge-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dt-gauge-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Speed trace section */
+.dt-speed-trace {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-trace-caption {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.dt-trace-caption span {
+  display: block;
+  color: var(--dt-text-dim);
+  font-size: 7.5px;
+}
+
+/* Environment box */
+.dt-env-box {
+  display: flex;
+  margin-top: auto;
+  border-top: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+}
+
+.dt-env-box > div {
+  flex: 1;
+  padding: 12px 14px;
+  border-right: 1px solid var(--dt-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dt-env-box > div:last-child {
+  border-right: none;
+}
+
+.dt-env-box small {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--dt-text-dim);
+  letter-spacing: 1.5px;
+}
+
+.dt-env-box b {
+  font-family: var(--font-header);
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ══════════════════════════════════════════════════════
+   6. CENTRE COLUMN: DIGITAL TWIN INTERFACE
+══════════════════════════════════════════════════════ */
+.dt-car-section {
+  border-right: 1px solid var(--dt-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 25%, #081622 0%, var(--dt-bg-deep) 100%);
+  min-width: 0;
+  position: relative;
+}
+
+.dt-track-flag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+}
+
+.dt-track-flag strong {
+  color: var(--dt-green);
+}
+
+.dt-view-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+  width: 100%;
+}
+
+.dt-view-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding: 6px 12px;
+  border: 1px solid var(--dt-border);
+  background: transparent;
+  color: var(--dt-text-3);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.dt-view-tabs button:hover {
+  color: var(--dt-text);
+  border-color: var(--dt-border-3);
+}
+
+.dt-view-tabs button.active {
+  color: var(--dt-accent);
+  background: var(--dt-accent-dim);
+  border-color: color-mix(in srgb, var(--dt-accent) 40%, transparent);
+}
+
+.dt-view-tabs > span {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  letter-spacing: 1.5px;
+}
+
+/* 2D Technical Blueprint Wrapper */
+.dt-blueprint-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 12px 18px 0;
+}
+
+.dt-car-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(0, 212, 180, 0.08));
+}
+
+.dt-heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px 12px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  width: 100%;
+  max-width: 380px;
+  letter-spacing: 1px;
+}
+
+.dt-legend-bar {
+  flex: 1;
+  height: 6px;
+  display: flex;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--dt-border);
+}
+
+.dt-car-note {
+  padding: 0 20px 12px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  line-height: 1.8;
+  max-width: 520px;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* ── 3D Viewport Controls & HUD ─────────────────────────────────────────────── */
+.dt-immersive {
+  width: 100%;
+}
+
+.dt-scene-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: var(--dt-surface);
+  border-bottom: 1px solid var(--dt-border);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dt-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dt-tool-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--dt-border);
+}
+
+.dt-scene-tools button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1.2px;
+  padding: 5px 10px;
+  border: 1px solid var(--dt-border);
+  background: transparent;
+  color: var(--dt-text-3);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.dt-scene-tools button:hover {
+  color: var(--dt-text);
+  border-color: var(--dt-border-3);
+}
+
+.dt-scene-tools button.active {
+  color: var(--dt-accent);
+  background: var(--dt-accent-dim);
+  border-color: color-mix(in srgb, var(--dt-accent) 40%, transparent);
+}
+
+.dt-viewport-meta {
+  margin-left: auto;
+}
+
+.dt-telemetry-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+}
+
+.dt-telemetry-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dt-text-dim);
+}
+
+.dt-telemetry-dot.live {
+  background: var(--dt-green);
+  box-shadow: 0 0 6px var(--dt-green);
+}
+
+/* 3D Scene Canvas Stage */
+.dt-scene-stage {
+  position: relative;
+  height: clamp(420px, 46vw, 580px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, #0c1d2e 0%, #050d16 55%, #02060b 88%);
+  border-block: 1px solid var(--dt-border);
+}
+
+/* Aerospace HUD corner brackets */
+.dt-hud-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(0, 212, 180, 0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dt-hud-bracket.top-left { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.dt-hud-bracket.top-right { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+.dt-hud-bracket.bottom-left { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+.dt-hud-bracket.bottom-right { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+.dt-three-host {
+  position: absolute;
+  inset: 0;
+}
+
+.dt-three-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dt-scene-heading {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dt-sys-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dt-sys-ch {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-accent);
+  background: var(--dt-accent-dim);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.dt-sys-tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 2px;
+}
+
+.dt-scene-heading strong {
+  display: block;
+  font-family: var(--font-header);
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.dt-scene-heading small {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+}
+
+.dt-scene-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: rgba(3, 8, 14, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--dt-border-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--dt-text-2);
+  z-index: 10;
+}
+
+/* Tactical G-Force Vector HUD */
+.dt-force-hud {
+  position: absolute;
+  right: 24px;
+  bottom: 54px;
+  width: 90px;
+  pointer-events: none;
+  text-align: center;
+  z-index: 2;
+}
+
+.dt-hud-title {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.dt-force-hud svg {
+  width: 100%;
+  background: rgba(4, 11, 18, 0.75);
+  border-radius: 50%;
+  border: 1px solid var(--dt-border);
+}
+
+.dt-force-dot {
+  transition: cx 0.2s linear, cy 0.2s linear;
+  filter: drop-shadow(0 0 4px var(--dt-accent));
+}
+
+.dt-g-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+}
+
+.dt-g-readout b {
+  font-family: var(--font-header);
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.dt-g-readout span {
+  font-size: 7px;
+  color: var(--dt-text-3);
+  letter-spacing: 1px;
+}
+
+/* Bottom Viewport Bar */
+.dt-scene-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: linear-gradient(0deg, rgba(2, 5, 8, 0.9) 0%, transparent 100%);
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--dt-text-3);
+  z-index: 2;
+}
+
+.dt-nav-hint {
+  display: flex;
+  gap: 14px;
+}
+
+.dt-aero-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dt-drs-tag {
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.dt-drs-tag.open {
+  color: var(--dt-green);
+  border-color: var(--dt-green);
+  background: rgba(0, 229, 160, 0.1);
+  box-shadow: 0 0 8px rgba(0, 229, 160, 0.3);
+}
+
+/* RPM Strip & Shift Light Array */
+.dt-rpm-strip {
+  padding: 12px 20px;
+  background: var(--dt-surface);
+  border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-rpm-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--dt-text-3);
+  margin-bottom: 8px;
+}
+
+.dt-rpm-digits {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.dt-rpm-digits b {
+  font-family: var(--font-header);
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.dt-rpm-digits small {
+  font-size: 8px;
+  color: var(--dt-text-3);
+}
+
+.dt-rev-lights {
+  display: flex;
+  gap: 3px;
+  height: 16px;
+}
+
+.dt-rev-lights i {
+  flex: 1;
+  height: 100%;
+  border-radius: 1px;
+  transition: all 0.12s;
+}
+
+/* Subsystem Selector Pills */
+.dt-component-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--dt-border);
+  background: var(--dt-bg-raised);
+}
+
+.dt-pills-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  letter-spacing: 1.5px;
+  margin-right: 6px;
+}
+
+.dt-component-pills button {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  border: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+  color: var(--dt-text-2);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dt-component-pills button:hover {
+  border-color: var(--dt-border-3);
+  color: #ffffff;
+}
+
+.dt-component-pills button.selected {
+  color: #ffffff;
+  background: var(--dt-accent-dim);
+  border-color: var(--dt-accent);
+}
+
+.dt-model-credit {
+  padding: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  letter-spacing: 0.5px;
+}
+
+.dt-model-credit span {
+  color: var(--dt-text-3);
+}
+
+/* ══════════════════════════════════════════════════════
+   7. RIGHT COLUMN: SUBSYSTEM TELEMETRY & DIAGNOSTICS
+══════════════════════════════════════════════════════ */
+.dt-detail-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--dt-bg);
+}
+
+.dt-detail-content {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dt-border-2) transparent;
+}
+
+.dt-detail-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dt-detail-content::-webkit-scrollbar-thumb {
+  background: var(--dt-border-2);
+  border-radius: 2px;
+}
+
+.dt-no-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  color: var(--dt-text-dim);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.dt-active-component-tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-accent);
+  letter-spacing: 1.5px;
+}
+
+/* Detail Card Inner */
+.dt-detail-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.dt-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.dt-detail-titles strong {
+  display: block;
+  font-family: var(--font-header);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1.5px;
+}
+
+.dt-detail-titles small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: var(--dt-text-3);
+  letter-spacing: 1px;
+}
+
+.dt-thermal-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.dt-thermal-badge.nominal {
+  color: var(--dt-green);
+  background: rgba(0, 229, 160, 0.1);
+  border: 1px solid rgba(0, 229, 160, 0.3);
+}
+
+.dt-thermal-badge.overheat {
+  color: var(--dt-red);
+  background: rgba(255, 77, 77, 0.1);
+  border: 1px solid rgba(255, 77, 77, 0.3);
+}
+
+.dt-thermal-badge.cold {
+  color: var(--dt-blue);
+  background: rgba(92, 184, 255, 0.1);
+  border: 1px solid rgba(92, 184, 255, 0.3);
+}
+
+.dt-tyre-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-header);
+  flex-shrink: 0;
+}
+
+.dt-comp-badge {
+  font-size: 16px;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.dt-source-tag {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--dt-text-dim);
+  letter-spacing: 1.5px;
+  padding: 2px 6px;
+  border: 1px solid var(--dt-border);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* Stat Grid */
+.dt-stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--dt-border);
+}
+
+.dt-stat {
+  background: var(--dt-bg);
+  padding: 12px 16px;
+  transition: background 0.15s;
+}
+
+.dt-stat:hover {
+  background: var(--dt-surface);
+}
+
+.dt-stat small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: var(--dt-text-dim);
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+.dt-stat b {
+  display: block;
+  font-family: var(--font-header);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Sparklines */
+.dt-spark-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--dt-border);
+}
+
+.dt-sparkline {
+  background: var(--dt-surface);
+  padding: 10px 12px;
+}
+
+.dt-spark-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+}
+
+.dt-spark-label {
+  font-size: 8px;
+  color: var(--dt-text-3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.dt-spark-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.dt-spark-range {
+  font-size: 7px;
+  color: var(--dt-text-dim);
+  letter-spacing: 0.5px;
+}
+
+.dt-spark-stat b {
+  font-family: var(--font-header);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dt-spark-stat em {
+  font-size: 8px;
+  font-style: normal;
+  color: var(--dt-text-dim);
+  font-family: var(--font-mono);
+}
+
+.dt-sparkline svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+  overflow: visible;
+}
+
+.dt-model-note {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  line-height: 1.8;
+  padding: 10px 16px;
+  margin: 0;
+  border-top: 1px solid var(--dt-border);
+  letter-spacing: 0.5px;
+}
+
+.dt-fuel-bar-wrap {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--dt-border-2);
+  margin: 12px 16px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.dt-fuel-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00b89a, #00e5a0);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(0, 229, 160, 0.3);
+}
+
+/* 4-Corner Tyre Overview Matrix */
+.dt-tyre-overview {
+  border-top: 1px solid var(--dt-border);
+}
+
+.dt-tyre-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  width: 100%;
+  background: var(--dt-bg);
+  border: none;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--dt-border);
+  color: var(--dt-text);
+  cursor: pointer;
+  font: inherit;
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.dt-tyre-row:hover {
+  background: var(--dt-surface);
+}
+
+.dt-tyre-selected {
+  background: var(--dt-surface-2) !important;
+}
+
+.dt-tyre-id {
+  font-family: var(--font-header);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dt-text-2);
+  letter-spacing: 1.5px;
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.dt-tyre-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dt-bar-wrap {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dt-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.dt-tyre-vals {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.dt-tyre-vals em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════
+   8. FOOTER
+══════════════════════════════════════════════════════ */
+.dt-footer {
+  padding: 10px 24px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--dt-text-dim);
+  border-top: 1px solid var(--dt-border);
+  background: var(--dt-bg-deep);
+  line-height: 2;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.dt-footer span {
+  color: var(--dt-text-3);
+  letter-spacing: 2px;
+}
+
+.dt-footer strong {
+  color: var(--dt-accent);
+}
+
+/* ══════════════════════════════════════════════════════
+   9. RESPONSIVE MEDIA QUERIES
+══════════════════════════════════════════════════════ */
+@media (max-width: 1200px) {
+  .dt-workspace {
+    grid-template-columns: 220px 1fr 340px;
+  }
+}
+
+@media (max-width: 980px) {
+  .dt-workspace {
+    grid-template-columns: 1fr;
+  }
+  .dt-gauges {
+    border-right: none;
+    border-bottom: 1px solid var(--dt-border);
+  }
+  .dt-car-section {
+    border-right: none;
+    border-bottom: 1px solid var(--dt-border);
+  }
+  .dt-scene-stage {
+    height: 480px;
+  }
+}
+
+@media (max-width: 680px) {
+  .dt-top-command-bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .dt-console-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .dt-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .dt-controls {
+    width: 100%;
+  }
+  .dt-lap-bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .dt-scene-stage {
+    height: 400px;
+  }
+}

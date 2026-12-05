@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "files": {
+    "calibration.json": "c2388f9f427afcb552f3047f0cf275933a893c416dda3c4a08d1c19cb09b939d",
+    "evaluation.json": "c5396ca0d3ea6c04fd6ed2eb42cab3aaf9d35a7c936d53d2b3612ff90a27e537",
+    "f1_dqn_model.pth": "1650bb9e7fe1c5304d24dbee957d7ca217e613ec6b1f75b52738005e0b623c6b",
+    "shap_background.npy": "462e19aec71789db35cc855ded0c78018376bf41f3b9a562603c1ab04f211910",
+    "shap_explainer.joblib": "abad9438d87519530f8d0a041bb3b57c0b0b14bd0ab0f98dcefa1e97c6105646",
+    "shap_verification.json": "8407d4414f7651d572aef3608ab6aaf79cd4c0a9f91577d9d14cdd98bf2a0b2f",
+    "source\\engine\\calibration.py": "22af76c5dbafcccb9004c0c85b52b019790cd7c490d8f77c5377a497b6204637",
+    "source\\engine\\f1_env.py": "43faa96944cfab41e607212b08f745e67677f3a7db2cb348ff6e6911e6757817",
+    "source\\engine\\train_rl.py": "ccc2bfa02a10f90f8164be1eb953b1dc88f184f3870e359f8709f6bf96269039",
+    "source\\src\\research\\data.py": "725c9c9d7e7b1e89a1334c9f2d62e7f0ceeb2db401eb744959eb4f5be77c9055",
+    "source\\src\\research\\env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+    "training_background.npy": "e21f1c717d2ea50f93247fb1238c05b4eac5897a2a26c091079848dbdc9221ad",
+    "training_history.json": "c80e5913836ab16d06321b9a95e9f7afca335267d5053587a1a317165903b53e",
+    "training_metadata.json": "06c31aab24123f04af0446b1f18c1be08a2862f8586b8f7c9d5926dc659dbb04"
+  },
+  "fresh_process_shap_error": 0.0
+}

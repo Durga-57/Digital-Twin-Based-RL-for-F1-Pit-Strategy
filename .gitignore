@@ -1,0 +1,43 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Data cache (raw fastf1 data can be multi-GB)
+data/raw/
+fastf1_cache/
+data/processed/*.parquet
+data/processed/*.pkl
+
+# Model weights
+models/*.zip
+models/checkpoints/
+logs/
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local environments, caches, generated outputs, and recordings
+myenv/
+tmp/
+output/
+data/cache/
+data/logs/
+data/explanation_evaluation/
+Screen Recording*
+
+# Frontend dependencies and build artifacts
+src/dashboard/node_modules/
+src/dashboard/dist/
+src/dashboard/dist-workstation/
+**/.vite/
+.next/
+
+# Separate deployment prototype and private deployment notes
+telemetry-cloud/
+DELIVERY.md

@@ -1,0 +1,391 @@
+{
+  "pace": [
+    {
+      "raceId": "2022-Bahrain",
+      "split": "train",
+      "frozen": {
+        "n": 838,
+        "mae": 0.5193078566795294,
+        "rmse": 0.6844191990837506,
+        "r2": 0.8468656080313288
+      },
+      "trainMeanBaseline": {
+        "n": 838,
+        "mae": 1.4059655561314877,
+        "rmse": 1.7489839113136338,
+        "r2": 0.0
+      }
+    },
+    {
+      "raceId": "2023-Bahrain",
+      "split": "validation",
+      "frozen": {
+        "n": 889,
+        "mae": 1.041031617811096,
+        "rmse": 1.2894511751138569,
+        "r2": 0.01143116770322894
+      },
+      "trainMeanBaseline": {
+        "n": 889,
+        "mae": 1.3218595455997681,
+        "rmse": 1.540363479528449,
+        "r2": -0.41072881140827255
+      },
+      "adaptive": {
+        "n": 889,
+        "mae": 0.4139130344403461,
+        "rmse": 0.5450721832384399,
+        "r2": 0.8233534549747414
+      }
+    },
+    {
+      "raceId": "2024-Bahrain",
+      "split": "test",
+      "frozen": {
+        "n": 987,
+        "mae": 2.576571425769339,
+        "rmse": 2.777067259294823,
+        "r2": -3.9299379820272966
+      },
+      "trainMeanBaseline": {
+        "n": 987,
+        "mae": 2.5237212183202806,
+        "rmse": 2.7998296007770525,
+        "r2": -4.011086054126094
+      },
+      "adaptive": {
+        "n": 987,
+        "mae": 0.48660547501300294,
+        "rmse": 0.7100218292135099,
+        "r2": 0.6777358010257417
+      }
+    },
+    {
+      "raceId": "2022-Silverstone",
+      "split": "train",
+      "frozen": {
+        "n": 654,
+        "mae": 1.807726315447131,
+        "rmse": 5.70690904743148,
+        "r2": 0.1150089099426389
+      },
+      "trainMeanBaseline": {
+        "n": 654,
+        "mae": 2.0921617007547035,
+        "rmse": 6.066406411473188,
+        "r2": 0.0
+      }
+    },
+    {
+      "raceId": "2023-Silverstone",
+      "split": "validation",
+      "frozen": {
+        "n": 782,
+        "mae": 1.9011363320461083,
+        "rmse": 2.1040387256941853,
+        "r2": -3.4470791899335325
+      },
+      "trainMeanBaseline": {
+        "n": 782,
+        "mae": 1.9549501748046567,
+        "rmse": 2.1855236922948897,
+        "r2": -3.798201066390936
+      },
+      "adaptive": {
+        "n": 782,
+        "mae": 0.49328958720178795,
+        "rmse": 0.8018532523532911,
+        "r2": 0.35411203045121964
+      }
+    },
+    {
+      "raceId": "2024-Silverstone",
+      "split": "test",
+      "frozen": {
+        "n": 643,
+        "mae": 3.1290234520764817,
+        "rmse": 3.5563808649203223,
+        "r2": -0.38721920675782906
+      },
+      "trainMeanBaseline": {
+        "n": 643,
+        "mae": 3.119744006258882,
+        "rmse": 3.668662985081263,
+        "r2": -0.4761965953220868
+      },
+      "adaptive": {
+        "n": 643,
+        "mae": 1.8746534857191506,
+        "rmse": 2.8436622300271455,
+        "r2": 0.11307972538950839
+      }
+    },
+    {
+      "raceId": "2022-Monza",
+      "split": "train",
+      "frozen": {
+        "n": 730,
+        "mae": 0.31934273922014084,
+        "rmse": 0.4216619057801695,
+        "r2": 0.8295429578365572
+      },
+      "trainMeanBaseline": {
+        "n": 730,
+        "mae": 0.7959030737474224,
+        "rmse": 1.021308374968052,
+        "r2": 0.0
+      }
+    },
+    {
+      "raceId": "2023-Monza",
+      "split": "validation",
+      "frozen": {
+        "n": 859,
+        "mae": 0.5117867345557444,
+        "rmse": 0.6714193577993529,
+        "r2": 0.19496898711171007
+      },
+      "trainMeanBaseline": {
+        "n": 859,
+        "mae": 0.5768800165850702,
+        "rmse": 0.7485009407550894,
+        "r2": -0.00048272867848409007
+      },
+      "adaptive": {
+        "n": 859,
+        "mae": 0.33932278792383985,
+        "rmse": 0.5015489326904797,
+        "r2": 0.5507878276358331
+      }
+    },
+    {
+      "raceId": "2024-Monza",
+      "split": "test",
+      "frozen": {
+        "n": 907,
+        "mae": 2.1945853226960486,
+        "rmse": 2.343266604554392,
+        "r2": -2.5798512976985757
+      },
+      "trainMeanBaseline": {
+        "n": 907,
+        "mae": 2.2296296899306633,
+        "rmse": 2.5172309127180688,
+        "r2": -3.1311188880970118
+      },
+      "adaptive": {
+        "n": 907,
+        "mae": 0.5428061567983778,
+        "rmse": 0.7442240130442339,
+        "r2": 0.6388987944739107
+      }
+    }
+  ],
+  "policy": [
+    {
+      "circuit": "Bahrain",
+      "method": "shaped",
+      "mean": 16.5,
+      "std": 2.9716171480485625,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 3,
+      "scenarios": 20,
+      "independentRollouts": 60
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "unshaped",
+      "mean": 11.6,
+      "std": 3.792052348919929,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 3,
+      "scenarios": 20,
+      "independentRollouts": 60
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "fixed",
+      "mean": 11.4,
+      "std": 1.729009451741235,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "greedy",
+      "mean": 8.65,
+      "std": 1.4244112357114618,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Bahrain",
+      "method": "historical_schedule",
+      "mean": 9.6,
+      "std": 1.0462967275611939,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "shaped",
+      "mean": 14.983333333333333,
+      "std": 2.6264086884698763,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 3,
+      "scenarios": 20,
+      "independentRollouts": 60
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "unshaped",
+      "mean": 13.75,
+      "std": 1.1142375975207504,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 3,
+      "scenarios": 20,
+      "independentRollouts": 60
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "fixed",
+      "mean": 7.4,
+      "std": 0.7539370349250519,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "greedy",
+      "mean": 16.6,
+      "std": 0.8825799501580877,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Silverstone",
+      "method": "historical_schedule",
+      "mean": 14.7,
+      "std": 0.8645047258706176,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "shaped",
+      "mean": 16.566666666666666,
+      "std": 4.795360281145589,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 3,
+      "scenarios": 20,
+      "independentRollouts": 60
+    },
+    {
+      "circuit": "Monza",
+      "method": "unshaped",
+      "mean": 11.133333333333333,
+      "std": 1.4434735256349662,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 3,
+      "scenarios": 20,
+      "independentRollouts": 60
+    },
+    {
+      "circuit": "Monza",
+      "method": "fixed",
+      "mean": 9.55,
+      "std": 0.9445132413883325,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "greedy",
+      "mean": 16.65,
+      "std": 1.0894228312566054,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    },
+    {
+      "circuit": "Monza",
+      "method": "historical_schedule",
+      "mean": 11.75,
+      "std": 1.0699237552766379,
+      "legalRate": 1.0,
+      "seenCircuit": true,
+      "trainingSeeds": 0,
+      "scenarios": 20,
+      "independentRollouts": 20
+    }
+  ],
+  "reloadVerification": [
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\verified\\audit-20261016\\experiment\\unshaped-11.pt",
+      "sha256": "0cb5ccce403e77646d73937ebf33790358dc8b884343de67cc9bba2dceeb4676",
+      "gradientUpdates": 2372,
+      "weightDeltaL2": 7.80582649567607
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\verified\\audit-20261016\\experiment\\unshaped-22.pt",
+      "sha256": "7ac4c171dc7a7f751f9ac9e0a7ac036e2323d311789a88c817ef748da4bdb311",
+      "gradientUpdates": 2372,
+      "weightDeltaL2": 7.23624199083476
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\verified\\audit-20261016\\experiment\\unshaped-33.pt",
+      "sha256": "5c4441ce0d152e8b4533e4b890e46b7822f329f5c2c5eb0987c646afb2f245b2",
+      "gradientUpdates": 2372,
+      "weightDeltaL2": 8.365335021040046
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\verified\\audit-20261016\\experiment\\shaped-11.pt",
+      "sha256": "051eaf5b3ec5871447ab37d85de3d6ebf199acdecb8ad8306a41a789fb4aa690",
+      "gradientUpdates": 2372,
+      "weightDeltaL2": 9.024249648120314
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\verified\\audit-20261016\\experiment\\shaped-22.pt",
+      "sha256": "8c5320585071ed19221db409a3186dd7c2404da7973a960dfb2c6545f2f6da73",
+      "gradientUpdates": 2372,
+      "weightDeltaL2": 8.707981950302345
+    },
+    {
+      "path": "C:\\Users\\mdurg\\Projects\\FORMULA1\\data\\research\\verified\\audit-20261016\\experiment\\shaped-33.pt",
+      "sha256": "27b9052e169a5690798e61972a2b6ab08d65e09a05c75b1419f7bf6ba6bbb063",
+      "gradientUpdates": 2372,
+      "weightDeltaL2": 7.978341095350841
+    }
+  ],
+  "classification": "Not applicable: pace regression and reward-based policy optimization; no ground-truth optimal pit labels.",
+  "quality": "Completion is not evidence of beating baselines. 2024 scoring reuses an already inspected temporal test."
+}

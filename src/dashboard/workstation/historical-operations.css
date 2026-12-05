@@ -1,0 +1,23 @@
+/* Historical replay extends the existing workstation panels and theme. */
+.replay-context-line{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:9px/1.7 var(--font-mono);color:var(--muted);padding:10px 4px;border-bottom:1px solid var(--border)}
+.historical-operations .summary-strip .metric strong{font-size:25px}
+.historical-operations .race-outcome-panel{scroll-margin-top:80px}
+.historical-operations .branch-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.historical-operations .branch-cards>div{min-width:0}
+.historical-operations .branch-cards small{white-space:normal}
+.historical-operations .stint-label{padding:10px 16px 6px;display:flex;justify-content:space-between}
+.historical-operations .stint-strip{margin:0 16px 14px}
+.workstation-race-events{padding:4px 16px}
+.workstation-race-events>div{padding:10px 0;border-bottom:1px solid var(--border)}
+.workstation-race-events span{font:9px var(--font-mono)}
+.workstation-race-events p{font-size:12px;margin:6px 0}
+.workstation-evidence{padding:12px 16px;font:11px/1.7 var(--font-ui);color:var(--muted)}
+.workstation-evidence summary{cursor:pointer;color:var(--cyan)}
+.workstation-evidence a{display:block;padding:5px 0;color:var(--cyan)}
+.workstation-evidence .hash{overflow-wrap:anywhere;font-size:10px}
+.workstation-evidence ul{padding-left:15px}
+.workstation-evidence li{margin:8px 0}
+.session-controls .historical-session{font:10px var(--font-mono);color:var(--cyan)}
+.data-scope{display:flex;gap:8px;align-items:flex-start;padding:9px 4px 2px;color:var(--muted);font:10px/1.55 var(--font-ui)}
+.data-scope i{width:6px;height:6px;margin-top:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px color-mix(in srgb,var(--cyan) 60%,transparent);flex:none}
+@media(max-width:760px){.historical-operations .transport{flex-wrap:wrap;height:auto;padding:10px;gap:10px}.historical-operations .transport .scrubber{order:3;flex-basis:100%;min-width:0}.historical-operations .transport .replay-indicator{display:none}.historical-operations .summary-strip .metric strong{font-size:22px}.historical-operations .transport-action{font-size:8px;padding:8px}.historical-operations{padding-bottom:50px}}

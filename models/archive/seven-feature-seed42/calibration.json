@@ -1,0 +1,333 @@
+{
+  "models": [
+    {
+      "circuit": "Bahrain",
+      "trainRaceId": "2022-Bahrain+2023-Bahrain",
+      "trainRaceIds": [
+        "2022-Bahrain",
+        "2023-Bahrain"
+      ],
+      "trainHash": "5ddb9b36e520e778518e9cb6a120cea12473a46173c01730502ff834fcb96fbc",
+      "totalLaps": 57,
+      "drivers": [
+        "ALB",
+        "ALO",
+        "BOT",
+        "DEV",
+        "GAS",
+        "HAM",
+        "HUL",
+        "LAT",
+        "LEC",
+        "MAG",
+        "MSC",
+        "NOR",
+        "OCO",
+        "PER",
+        "PIA",
+        "RIC",
+        "RUS",
+        "SAI",
+        "SAR",
+        "STR",
+        "TSU",
+        "VER",
+        "ZHO"
+      ],
+      "coefficients": [
+        96.78764697306765,
+        0.05052550401228714,
+        -0.04169707996126491,
+        0.11611717257613129,
+        0.15417129385873624,
+        0.08814100134702796,
+        -0.6861307976087246,
+        -0.614084468932781,
+        -0.00993538294440223,
+        -0.646870714739867,
+        -1.1998958549520393,
+        0.3176362019953321,
+        1.3031765775031934,
+        -1.757708281522781,
+        -0.37785879376264664,
+        0.12537587566458666,
+        -0.011004177628958835,
+        -0.36523551412626293,
+        -1.898040862078061,
+        0.6471592549146322,
+        0.9100518987945043,
+        -0.9931241602480808,
+        -1.3807133800169142,
+        -0.4526058564591304,
+        -0.2932463480807175,
+        -0.4541801308876323,
+        -2.025039634831227,
+        -0.4122838728756412
+      ],
+      "compoundSamples": {
+        "SOFT": 834,
+        "MEDIUM": 296,
+        "HARD": 597
+      },
+      "trainSamples": 1727,
+      "residualStd": 0.7771426109461995,
+      "ageRanges": {
+        "SOFT": [
+          2.0,
+          24.0
+        ],
+        "MEDIUM": [
+          2.0,
+          23.0
+        ],
+        "HARD": [
+          2.0,
+          29.0
+        ]
+      },
+      "pitLoss": 24.963484505294616,
+      "pitSamples": 77,
+      "assumptions": [
+        "105 kg assumed starting fuel; linear burn; 0.03 s/kg fuel penalty.",
+        "Pooled compound-age slopes and driver intercepts; no year-specific car effects.",
+        "Tyre age is a wear proxy; opponent dynamics are simulator assumptions."
+      ]
+    },
+    {
+      "circuit": "Silverstone",
+      "trainRaceId": "2022-Silverstone+2023-Silverstone",
+      "trainRaceIds": [
+        "2022-Silverstone",
+        "2023-Silverstone"
+      ],
+      "trainHash": "e41a4a6707de1a895338e7295ef5c10934ac78e6d87362490b1baf4c92e0fa6f",
+      "totalLaps": 52,
+      "drivers": [
+        "ALB",
+        "ALO",
+        "BOT",
+        "DEV",
+        "GAS",
+        "HAM",
+        "HUL",
+        "LAT",
+        "LEC",
+        "MAG",
+        "MSC",
+        "NOR",
+        "OCO",
+        "PER",
+        "PIA",
+        "RIC",
+        "RUS",
+        "SAI",
+        "SAR",
+        "STR",
+        "TSU",
+        "VER",
+        "VET",
+        "ZHO"
+      ],
+      "coefficients": [
+        91.43500098313446,
+        -0.10392334929760606,
+        -0.5898436910412541,
+        9.923316165693613e-18,
+        1.802761427191812e-17,
+        0.013984524648638325,
+        0.7856021236892844,
+        1.5499726839080443,
+        0.5422581811301221,
+        1.345779118239421,
+        0.22183468182882632,
+        0.3561013484575335,
+        2.9229250031690595,
+        0.51805981280433,
+        1.6643798402674956,
+        2.1582612726445123,
+        0.5712090152468545,
+        2.2042218450414968,
+        0.504944885320222,
+        -0.540623132116965,
+        2.6464659516336746,
+        -0.4652334624557988,
+        -0.13133383401962567,
+        0.23558635854102636,
+        1.2660835399868078,
+        2.018047032071864,
+        0.048438860648551234,
+        1.9978620761950148,
+        0.4946430868875243
+      ],
+      "compoundSamples": {
+        "SOFT": 410,
+        "MEDIUM": 761,
+        "HARD": 265
+      },
+      "trainSamples": 1436,
+      "residualStd": 3.9650454517445315,
+      "ageRanges": {
+        "SOFT": [
+          2.0,
+          30.0
+        ],
+        "MEDIUM": [
+          2.0,
+          34.0
+        ],
+        "HARD": [
+          2.0,
+          31.0
+        ]
+      },
+      "pitLoss": 21.349183609822433,
+      "pitSamples": 28,
+      "assumptions": [
+        "105 kg assumed starting fuel; linear burn; 0.03 s/kg fuel penalty.",
+        "Pooled compound-age slopes and driver intercepts; no year-specific car effects.",
+        "Tyre age is a wear proxy; opponent dynamics are simulator assumptions."
+      ]
+    },
+    {
+      "circuit": "Monza",
+      "trainRaceId": "2022-Monza+2023-Monza",
+      "trainRaceIds": [
+        "2022-Monza",
+        "2023-Monza"
+      ],
+      "trainHash": "453c92aa90acd5e199c9d3affe59c346cd0cf237419566ac585bb74e564df60b",
+      "totalLaps": 52,
+      "drivers": [
+        "ALB",
+        "ALO",
+        "BOT",
+        "DEV",
+        "GAS",
+        "HAM",
+        "HUL",
+        "LAT",
+        "LAW",
+        "LEC",
+        "MAG",
+        "MSC",
+        "NOR",
+        "OCO",
+        "PER",
+        "PIA",
+        "RIC",
+        "RUS",
+        "SAI",
+        "SAR",
+        "STR",
+        "TSU",
+        "VER",
+        "VET",
+        "ZHO"
+      ],
+      "coefficients": [
+        83.90918262087516,
+        -0.017763550380407,
+        0.02895740921208672,
+        0.03213292434758507,
+        0.06383353451927469,
+        0.08091577787474614,
+        0.3194167050611565,
+        0.6883333737978932,
+        0.9653480832554564,
+        0.6750793384236309,
+        0.12574981171138871,
+        0.6985436958968094,
+        0.8285598288166601,
+        0.5342090916582342,
+        -0.4463479836259142,
+        1.2531995295036957,
+        0.8212429554137404,
+        0.1856601302195552,
+        0.9078571625789514,
+        -0.46709949091043756,
+        0.3234450733747537,
+        0.6844506836418868,
+        -0.2880819391150135,
+        -0.27225252579771925,
+        0.4357534869567516,
+        0.9627471677917064,
+        0.7112482619273117,
+        -0.6070852523204432,
+        0.8028276626830574,
+        0.6950181099910563
+      ],
+      "compoundSamples": {
+        "SOFT": 143,
+        "MEDIUM": 727,
+        "HARD": 719
+      },
+      "trainSamples": 1589,
+      "residualStd": 0.5176766767160936,
+      "ageRanges": {
+        "SOFT": [
+          2.0,
+          24.0
+        ],
+        "MEDIUM": [
+          2.0,
+          34.0
+        ],
+        "HARD": [
+          2.0,
+          39.0
+        ]
+      },
+      "pitLoss": 25.419826668888838,
+      "pitSamples": 44,
+      "assumptions": [
+        "105 kg assumed starting fuel; linear burn; 0.03 s/kg fuel penalty.",
+        "Pooled compound-age slopes and driver intercepts; no year-specific car effects.",
+        "Tyre age is a wear proxy; opponent dynamics are simulator assumptions."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "race_id": "2022-Bahrain",
+      "sha256": "865dd4405934497067c5d6d9acba1b3e28e945176655174fc83dbc35ee634fb2",
+      "rows": 1125,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2022-Silverstone",
+      "sha256": "c425dbecc6b12c42714d3dc3e47279ed982cb118190f53ee744ef9786469d402",
+      "rows": 815,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2022-Monza",
+      "sha256": "30949a7601e3cf99f3104921a3e478cfe46b83f570003569aff50bac5887958f",
+      "rows": 971,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2023-Bahrain",
+      "sha256": "102983b590eaeb8b60af4814b95841967d36d49188a89f486a499449bd6636f3",
+      "rows": 1056,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2023-Silverstone",
+      "sha256": "17be81a1cd10be0fc8c04340d960235bb4e31c896b47ba07d7f4cb4ab15a5663",
+      "rows": 971,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    },
+    {
+      "race_id": "2023-Monza",
+      "sha256": "7c2558e91a2b920d0e254e9f001bf02f5b704fbd05e9f67b904bf0d6099b20ef",
+      "rows": 967,
+      "source_version": "3.4.5",
+      "event_identity": "legacy normalized ID/year/circuit; event name absent"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+[
+  {
+    "episode": 500,
+    "steps": 26835,
+    "mean_position": 9.333333333333334,
+    "means": {
+      "Bahrain": 9.5,
+      "Silverstone": 11.9375,
+      "Monza": 6.5625
+    },
+    "validation_reward": 1108.6666666666667,
+    "best": 9.333333333333334,
+    "stale": 0
+  },
+  {
+    "episode": 1000,
+    "steps": 53670,
+    "mean_position": 9.041666666666666,
+    "means": {
+      "Bahrain": 10.0625,
+      "Silverstone": 10.5,
+      "Monza": 6.5625
+    },
+    "validation_reward": 1139.2916666666667,
+    "best": 9.041666666666666,
+    "stale": 0
+  },
+  {
+    "episode": 1500,
+    "steps": 80500,
+    "mean_position": 9.791666666666666,
+    "means": {
+      "Bahrain": 10.25,
+      "Silverstone": 12.375,
+      "Monza": 6.75
+    },
+    "validation_reward": 1060.5416666666667,
+    "best": 9.041666666666666,
+    "stale": 1
+  },
+  {
+    "episode": 2000,
+    "steps": 107335,
+    "mean_position": 9.666666666666666,
+    "means": {
+      "Bahrain": 9.5625,
+      "Silverstone": 12.0625,
+      "Monza": 7.375
+    },
+    "validation_reward": 1073.6666666666667,
+    "best": 9.041666666666666,
+    "stale": 2
+  },
+  {
+    "episode": 2500,
+    "steps": 134170,
+    "mean_position": 9.354166666666666,
+    "means": {
+      "Bahrain": 9.4375,
+      "Silverstone": 11.5,
+      "Monza": 7.125
+    },
+    "validation_reward": 1106.4791666666667,
+    "best": 9.041666666666666,
+    "stale": 3
+  },
+  {
+    "episode": 3000,
+    "steps": 161000,
+    "mean_position": 9.354166666666666,
+    "means": {
+      "Bahrain": 10.375,
+      "Silverstone": 10.9375,
+      "Monza": 6.75
+    },
+    "validation_reward": 1106.4791666666667,
+    "best": 9.041666666666666,
+    "stale": 4
+  },
+  {
+    "episode": 3500,
+    "steps": 187835,
+    "mean_position": 8.895833333333334,
+    "means": {
+      "Bahrain": 9.4375,
+      "Silverstone": 10.5625,
+      "Monza": 6.6875
+    },
+    "validation_reward": 1154.6041666666667,
+    "best": 8.895833333333334,
+    "stale": 0
+  },
+  {
+    "episode": 4000,
+    "steps": 214670,
+    "mean_position": 9.020833333333334,
+    "means": {
+      "Bahrain": 9.5625,
+      "Silverstone": 10.6875,
+      "Monza": 6.8125
+    },
+    "validation_reward": 1141.4791666666667,
+    "best": 8.895833333333334,
+    "stale": 1
+  },
+  {
+    "episode": 4500,
+    "steps": 241500,
+    "mean_position": 8.583333333333334,
+    "means": {
+      "Bahrain": 8.5,
+      "Silverstone": 10.5625,
+      "Monza": 6.6875
+    },
+    "validation_reward": 1187.4166666666667,
+    "best": 8.583333333333334,
+    "stale": 0
+  },
+  {
+    "episode": 5000,
+    "steps": 268335,
+    "mean_position": 8.479166666666666,
+    "means": {
+      "Bahrain": 8.125,
+      "Silverstone": 10.625,
+      "Monza": 6.6875
+    },
+    "validation_reward": 1198.3541666666667,
+    "best": 8.479166666666666,
+    "stale": 0
+  },
+  {
+    "episode": 5500,
+    "steps": 295170,
+    "mean_position": 8.4375,
+    "means": {
+      "Bahrain": 8.0625,
+      "Silverstone": 10.5625,
+      "Monza": 6.6875
+    },
+    "validation_reward": 1202.7291666666667,
+    "best": 8.4375,
+    "stale": 0
+  },
+  {
+    "episode": 6000,
+    "steps": 322000,
+    "mean_position": 8.645833333333334,
+    "means": {
+      "Bahrain": 8.6875,
+      "Silverstone": 10.5,
+      "Monza": 6.75
+    },
+    "validation_reward": 1180.8541666666667,
+    "best": 8.4375,
+    "stale": 1
+  },
+  {
+    "episode": 6500,
+    "steps": 348835,
+    "mean_position": 8.166666666666666,
+    "means": {
+      "Bahrain": 8.0,
+      "Silverstone": 10.0,
+      "Monza": 6.5
+    },
+    "validation_reward": 1231.1666666666667,
+    "best": 8.166666666666666,
+    "stale": 0
+  },
+  {
+    "episode": 7000,
+    "steps": 375670,
+    "mean_position": 8.333333333333334,
+    "means": {
+      "Bahrain": 8.125,
+      "Silverstone": 10.3125,
+      "Monza": 6.5625
+    },
+    "validation_reward": 1213.6666666666667,
+    "best": 8.166666666666666,
+    "stale": 1
+  },
+  {
+    "episode": 7500,
+    "steps": 402500,
+    "mean_position": 8.5625,
+    "means": {
+      "Bahrain": 8.5625,
+      "Silverstone": 10.5,
+      "Monza": 6.625
+    },
+    "validation_reward": 1189.6041666666667,
+    "best": 8.166666666666666,
+    "stale": 2
+  },
+  {
+    "episode": 8000,
+    "steps": 429335,
+    "mean_position": 8.458333333333334,
+    "means": {
+      "Bahrain": 8.4375,
+      "Silverstone": 10.375,
+      "Monza": 6.5625
+    },
+    "validation_reward": 1200.5416666666667,
+    "best": 8.166666666666666,
+    "stale": 3
+  },
+  {
+    "episode": 8500,
+    "steps": 456170,
+    "mean_position": 8.395833333333334,
+    "means": {
+      "Bahrain": 8.25,
+      "Silverstone": 10.375,
+      "Monza": 6.5625
+    },
+    "validation_reward": 1207.1041666666667,
+    "best": 8.166666666666666,
+    "stale": 4
+  },
+  {
+    "episode": 9000,
+    "steps": 483000,
+    "mean_position": 8.145833333333334,
+    "means": {
+      "Bahrain": 7.875,
+      "Silverstone": 10.125,
+      "Monza": 6.4375
+    },
+    "validation_reward": 1233.3541666666667,
+    "best": 8.145833333333334,
+    "stale": 0
+  },
+  {
+    "episode": 9500,
+    "steps": 509835,
+    "mean_position": 8.520833333333334,
+    "means": {
+      "Bahrain": 8.0625,
+      "Silverstone": 10.625,
+      "Monza": 6.875
+    },
+    "validation_reward": 1193.9791666666667,
+    "best": 8.145833333333334,
+    "stale": 1
+  },
+  {
+    "episode": 10000,
+    "steps": 536670,
+    "mean_position": 8.583333333333334,
+    "means": {
+      "Bahrain": 8.875,
+      "Silverstone": 10.1875,
+      "Monza": 6.6875
+    },
+    "validation_reward": 1187.4166666666667,
+    "best": 8.145833333333334,
+    "stale": 2
+  },
+  {
+    "episode": 10500,
+    "steps": 563500,
+    "mean_position": 8.520833333333334,
+    "means": {
+      "Bahrain": 8.6875,
+      "Silverstone": 10.125,
+      "Monza": 6.75
+    },
+    "validation_reward": 1193.9791666666667,
+    "best": 8.145833333333334,
+    "stale": 3
+  },
+  {
+    "episode": 11000,
+    "steps": 590335,
+    "mean_position": 8.270833333333334,
+    "means": {
+      "Bahrain": 8.0,
+      "Silverstone": 10.25,
+      "Monza": 6.5625
+    },
+    "validation_reward": 1220.2291666666667,
+    "best": 8.145833333333334,
+    "stale": 4
+  },
+  {
+    "episode": 11500,
+    "steps": 617170,
+    "mean_position": 8.270833333333334,
+    "means": {
+      "Bahrain": 7.9375,
+      "Silverstone": 10.125,
+      "Monza": 6.75
+    },
+    "validation_reward": 1220.2291666666667,
+    "best": 8.145833333333334,
+    "stale": 5
+  }
+]

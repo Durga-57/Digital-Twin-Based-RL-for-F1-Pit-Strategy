@@ -1,0 +1,118 @@
+{
+  "seed": 11,
+  "shaping": true,
+  "episodes": 90,
+  "environmentSteps": 4860,
+  "episodesPerCircuit": {
+    "Bahrain": 30,
+    "Silverstone": 30,
+    "Monza": 30
+  },
+  "trainingCircuits": [
+    "Bahrain",
+    "Silverstone",
+    "Monza"
+  ],
+  "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+  "featureNames": [
+    "Race progress",
+    "Tyre age",
+    "Soft fitted",
+    "Medium fitted",
+    "Hard fitted",
+    "Soft used",
+    "Medium used",
+    "Hard used",
+    "Soft inventory",
+    "Medium inventory",
+    "Hard inventory",
+    "Position",
+    "Gap ahead",
+    "Gap behind",
+    "Gap to leader",
+    "Last lap / reference",
+    "Estimated degradation",
+    "Current safety car",
+    "Pit loss",
+    "Bahrain",
+    "Silverstone",
+    "Monza"
+  ],
+  "seconds": 9.226331799989566,
+  "agent": "D3RQN-PER",
+  "replay": "Full episodes, exact recurrent context, episode-level prioritized replay",
+  "config": {
+    "features": 22,
+    "hidden": 32,
+    "gamma": 0.99,
+    "learning_rate": 0.0005,
+    "batch_size": 8,
+    "capacity": 500,
+    "alpha": 0.6,
+    "target_interval": 50
+  },
+  "torchVersion": "2.13.0+cpu",
+  "pythonVersion": "3.13.3",
+  "curve": [
+    {
+      "episode": 9,
+      "environmentSteps": 486,
+      "meanValidationPosition": 20.0,
+      "loss": 0.5999900698661804
+    },
+    {
+      "episode": 18,
+      "environmentSteps": 972,
+      "meanValidationPosition": 20.0,
+      "loss": 0.5559873580932617
+    },
+    {
+      "episode": 27,
+      "environmentSteps": 1458,
+      "meanValidationPosition": 20.0,
+      "loss": 0.4803670644760132
+    },
+    {
+      "episode": 36,
+      "environmentSteps": 1944,
+      "meanValidationPosition": 20.0,
+      "loss": 0.3123518228530884
+    },
+    {
+      "episode": 45,
+      "environmentSteps": 2430,
+      "meanValidationPosition": 17.0,
+      "loss": 0.13222530484199524
+    },
+    {
+      "episode": 54,
+      "environmentSteps": 2916,
+      "meanValidationPosition": 16.77777777777778,
+      "loss": 0.07012325525283813
+    },
+    {
+      "episode": 63,
+      "environmentSteps": 3402,
+      "meanValidationPosition": 16.11111111111111,
+      "loss": 0.36528727412223816
+    },
+    {
+      "episode": 72,
+      "environmentSteps": 3888,
+      "meanValidationPosition": 21.0,
+      "loss": 0.08471441268920898
+    },
+    {
+      "episode": 81,
+      "environmentSteps": 4374,
+      "meanValidationPosition": 21.0,
+      "loss": 0.11787513643503189
+    },
+    {
+      "episode": 90,
+      "environmentSteps": 4860,
+      "meanValidationPosition": 21.0,
+      "loss": 0.09770336747169495
+    }
+  ]
+}

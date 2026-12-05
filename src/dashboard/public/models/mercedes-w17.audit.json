@@ -1,0 +1,18 @@
+{
+  "sourceSha256": "174e53380d21a7205f72818be981fd7db819183a9440adbda4b750b1aad03a79",
+  "outputSha256": "d9410006820476ccd581a2e4ef02384ba8bd18e7f0c0d37ae140d44aedb6cc40",
+  "originalTriangles": 267690,
+  "outputTriangles": 267690,
+  "trianglesByGroup": {
+    "front-wing": 15374,
+    "fl": 12224,
+    "fr": 12224,
+    "cockpit": 116754,
+    "floor": 70169,
+    "power-unit": 9549,
+    "rl": 10937,
+    "rr": 10937,
+    "rear-wing": 9522
+  },
+  "note": "Original surface preserved. Bodywork region boundaries are illustrative display cuts."
+}

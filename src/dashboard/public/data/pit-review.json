@@ -1,0 +1,402 @@
+{
+  "runId": "audit-20261016",
+  "checkpointSha256": "8c5320585071ed19221db409a3186dd7c2404da7973a960dfb2c6545f2f6da73",
+  "trainingSeed": 22,
+  "episodes": 600,
+  "scenarioSeed": 20230709,
+  "position": 13,
+  "totalTime": 4893.966861743905,
+  "stops": [
+    {
+      "lap": 10,
+      "actionName": "Pit hard"
+    },
+    {
+      "lap": 31,
+      "actionName": "Pit hard"
+    }
+  ],
+  "decision": {
+    "lap": 31,
+    "position": 7,
+    "tyreAge": 21,
+    "compound": "HARD",
+    "action": 3,
+    "qValues": [
+      2.5547075271606445,
+      2.472912073135376,
+      2.488755226135254,
+      2.5562074184417725
+    ],
+    "legalActions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "alternatives": [
+      {
+        "action": 0,
+        "actionName": "Stay out",
+        "totalTime": 4893.93373823688,
+        "position": 13,
+        "legal": true
+      },
+      {
+        "action": 1,
+        "actionName": "Pit soft",
+        "totalTime": 4912.151013265015,
+        "position": 15,
+        "legal": true
+      },
+      {
+        "action": 2,
+        "actionName": "Pit medium",
+        "totalTime": 4933.696206024756,
+        "position": 19,
+        "legal": true
+      },
+      {
+        "action": 3,
+        "actionName": "Pit hard",
+        "totalTime": 4893.966861743905,
+        "position": 13,
+        "legal": true
+      }
+    ],
+    "timeSHAP": {
+      "method": "TimeSHAP 1.0.4 / full recurrent prefix, event and feature coalitions",
+      "action": 3,
+      "comparison": 0,
+      "output": "Q(action) minus Q(alternative)",
+      "score": 0.0014998912811279297,
+      "baseline": -0.021219253540039062,
+      "featureContributions": [
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Race progress",
+          "Shapley Value": 0.03188245493382854
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Tyre age",
+          "Shapley Value": 0.004535582726665457
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Soft fitted",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Medium fitted",
+          "Shapley Value": 0.0014389978384016502
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Hard fitted",
+          "Shapley Value": -0.002899627507537175
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Soft used",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Medium used",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Hard used",
+          "Shapley Value": -0.0025340642272671317
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Soft inventory",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Medium inventory",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Hard inventory",
+          "Shapley Value": -0.011632377009017494
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Position",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Gap ahead",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Gap behind",
+          "Shapley Value": 0.00029356255147733605
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Gap to leader",
+          "Shapley Value": 5.841573938604579e-05
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Last lap / reference",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Estimated degradation",
+          "Shapley Value": 0.0015761997752297661
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Current safety car",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Pit loss",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Bahrain",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Silverstone",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Monza",
+          "Shapley Value": 0.0
+        }
+      ],
+      "eventContributions": [
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -1",
+          "Shapley Value": 0.09053435962038844
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -2",
+          "Shapley Value": -0.029391588865486647
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -3",
+          "Shapley Value": -0.012966529473854942
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -4",
+          "Shapley Value": -0.006302603634597532
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -5",
+          "Shapley Value": -0.004663820681104346
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -6",
+          "Shapley Value": -0.00379862584307647
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -7",
+          "Shapley Value": -0.0028031349670822204
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -8",
+          "Shapley Value": -0.002064916724322317
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -9",
+          "Shapley Value": -0.001961829806630315
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -10",
+          "Shapley Value": -0.0010165833890014746
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -11",
+          "Shapley Value": -0.0006687453795817546
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -12",
+          "Shapley Value": -0.0008812844611172172
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -13",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -14",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -15",
+          "Shapley Value": -0.0004619405337439693
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -16",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -17",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -18",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -19",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -20",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -21",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -22",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -23",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -24",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -25",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -26",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -27",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -28",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -29",
+          "Shapley Value": 0.0
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -30",
+          "Shapley Value": -0.0005482182990966711
+        },
+        {
+          "Random seed": 17,
+          "NSamples": 128,
+          "Feature": "Event -31",
+          "Shapley Value": -0.0002853927405255703
+        }
+      ],
+      "featureAdditivityError": 0.0,
+      "eventAdditivityError": 3.469446951953614e-18,
+      "background": "One simulator observation from a separate reference rollout, repeated across time",
+      "limitations": "Coalition replacements may create unreachable histories. Attribution is not causality or confidence."
+    }
+  }
+}

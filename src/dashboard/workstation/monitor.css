@@ -1,0 +1,750 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   PITWALL · Monitor Layout & Mission Control Operations
+   Aerospace-Grade Telemetry Styling — v3.0
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --panel:         #07121b;
+  --panel-head:    #0a1824;
+  --border:        rgba(255, 255, 255, 0.075);
+  --border-2:      rgba(255, 255, 255, 0.12);
+  --mint:          #00e5a0;
+  --cyan:          #00d4b4;
+  --muted:         #4d748c;
+  --text-primary:  #ffffff;
+  --text-secondary:#d8edf6;
+  --bg-deep:       #03060a;
+}
+
+.monitor-layout {
+  background: var(--bg-deep);
+  min-height: 100vh;
+}
+
+.monitor-layout .rail {
+  display: none;
+}
+
+/* ── Top Header ───────────────────────────────────────────────────────────── */
+.monitor-layout .global-header {
+  height: 48px;
+  padding: 0 20px;
+  background: rgba(3, 7, 12, 0.95);
+  border-bottom: 1px solid var(--border);
+}
+
+.monitor-layout .brand b {
+  font-family: var(--font-head);
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #ffffff;
+}
+
+.monitor-layout .brand > span:last-child {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.monitor-layout .header-status {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #8cb2c7;
+}
+
+/* ── Main Area & Session Bar ──────────────────────────────────────────────── */
+.monitor-layout .main-area {
+  margin: 0;
+  padding: 0 16px 80px;
+  max-width: none;
+}
+
+.monitor-layout .session-bar {
+  margin: 0;
+  height: 52px;
+  gap: 16px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.monitor-layout .session-title .eyebrow {
+  display: none;
+}
+
+.monitor-layout .session-title h1 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.monitor-layout .session-title small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.monitor-layout .session-controls label {
+  flex-direction: row;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+}
+
+.monitor-layout .session-controls select {
+  background: #091824;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d8edf6;
+  border-radius: 4px;
+  padding: 5px 24px 5px 10px;
+}
+
+.monitor-layout .session-lap {
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.monitor-layout .session-lap b {
+  font-family: var(--font-head);
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+.monitor-layout .track-status {
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  background: rgba(0, 229, 160, 0.06);
+  border: 1px solid rgba(0, 229, 160, 0.25);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.monitor-layout .track-status small {
+  font-size: 7px;
+  color: var(--muted);
+}
+
+/* ── Workspace Navigation Tabs (01 .. 05) ─────────────────────────────────── */
+.monitor-layout .workspace-tabs {
+  height: 40px;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 6px 0 0;
+  margin-bottom: 4px;
+}
+
+.monitor-layout .workspace-tabs > button {
+  height: 34px;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8cb2c7;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.monitor-layout .workspace-tabs > button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.monitor-layout .workspace-tabs > button.active {
+  color: #ffffff;
+  background: rgba(0, 212, 180, 0.12);
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px rgba(0, 212, 180, 0.2);
+}
+
+.monitor-layout .workspace-tabs > button.active > span {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.monitor-layout .workspace-tabs > button > span {
+  font-size: 8.5px;
+  color: var(--muted);
+}
+
+.monitor-layout .run-label {
+  padding-right: 12px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ── Summary Ribbon ───────────────────────────────────────────────────────── */
+.monitor-layout .summary-strip {
+  padding: 12px 6px;
+  gap: 16px;
+}
+
+.monitor-layout .summary-strip .metric > span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  letter-spacing: 1.2px;
+}
+
+.monitor-layout .summary-strip .metric > strong {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+.monitor-layout .summary-strip .metric small {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.monitor-layout .summary-strip .metric:nth-child(2) > strong {
+  font-size: 22px;
+  color: var(--mint);
+}
+
+/* ── Panel Styling & Grid ─────────────────────────────────────────────────── */
+.monitor-layout .operations-grid {
+  grid-template-columns: minmax(360px, 0.85fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'timing circuit circuit'
+    'pace circuit circuit'
+    'car command branches'
+    'pulse pulse pulse';
+  grid-template-rows: 420px 220px auto auto;
+  gap: 10px;
+}
+
+.monitor-layout .panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.monitor-layout .panel-head {
+  height: 34px;
+  padding: 0 14px;
+  background: var(--panel-head);
+  border-bottom: 1px solid var(--border);
+}
+
+.monitor-layout .panel-head h2 {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.monitor-layout .panel-head > span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── Timing Tower ─────────────────────────────────────────────────────────── */
+.monitor-layout .timing-panel {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.monitor-layout .timing-panel .panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.monitor-layout .timing-subhead {
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid var(--border);
+}
+
+.monitor-layout .timing-table {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.monitor-layout .timing-table th {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid var(--border);
+}
+
+.monitor-layout .timing-table td {
+  height: 28px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: #d8edf6;
+}
+
+.monitor-layout .timing-table td:first-child {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.monitor-layout .timing-table td button {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 6px;
+  color: #ffffff;
+}
+
+.monitor-layout .timing-table td:nth-child(3) {
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+.monitor-layout .timing-table .timing-lap {
+  color: #ffffff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.monitor-layout .timing-table td button i {
+  height: 14px;
+  width: 3px;
+  border-radius: 1px;
+}
+
+.monitor-layout .compound-badge {
+  width: 17px;
+  height: 17px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.monitor-layout .selected-row {
+  background: rgba(0, 212, 180, 0.12) !important;
+  box-shadow: inset 3px 0 var(--cyan);
+}
+
+.monitor-layout .note {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ── Circuit Intelligence Panel ───────────────────────────────────────────── */
+.monitor-layout .circuit-panel {
+  display: flex;
+  flex-direction: column;
+  background: #04090e;
+}
+
+.monitor-layout .circuit {
+  background: radial-gradient(ellipse at 50% 50%, #071520 0%, #04090e 75%);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.monitor-layout .map-top {
+  padding: 12px 18px 4px;
+  align-items: center;
+}
+
+.monitor-layout .map-top strong {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.monitor-layout .map-top span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.monitor-layout .map-tools {
+  align-items: center;
+  gap: 8px;
+}
+
+.monitor-layout .map-tools button {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  color: #8cb2c7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 10px;
+  background: #091824;
+  border-radius: 3px;
+}
+
+.monitor-layout .map-tools button:hover {
+  color: #ffffff;
+  border-color: var(--cyan);
+}
+
+.monitor-layout .map-tools label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+}
+
+.monitor-layout .map-tools select {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #ffd700;
+  background: #091824;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.monitor-layout .circuit > svg {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(0, 212, 180, 0.08));
+}
+
+.monitor-layout .corner-label {
+  font-family: var(--font-mono) !important;
+  font-size: 7.5px !important;
+  letter-spacing: 1px;
+  fill: #4d748c !important;
+}
+
+.monitor-layout .sector-label text {
+  font-family: var(--font-head) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.monitor-layout .sector-label text:nth-of-type(1) { fill: #ffa144 !important; }
+.monitor-layout .sector-label text:nth-of-type(2) { fill: #00e5a0 !important; }
+.monitor-layout .sector-label text:nth-of-type(3) { fill: #ae8fff !important; }
+
+.monitor-layout .car-tag {
+  font-family: var(--font-head) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  fill: #020508 !important;
+}
+
+.monitor-layout .map-sector-title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  fill: #ffffff;
+  letter-spacing: 1.5px;
+}
+
+.monitor-layout .sector-0 { fill: #ffa144; }
+.monitor-layout .sector-1 { fill: #00e5a0; }
+.monitor-layout .sector-2 { fill: #ae8fff; }
+
+.monitor-layout .map-sector-driver {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.monitor-layout .map-sector-driver.selected { fill: var(--cyan); }
+.monitor-layout .map-sector-driver.comparison { fill: #ffd700; }
+
+.monitor-layout .map-sector-time {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  fill: #ffffff;
+  letter-spacing: 0;
+}
+
+.monitor-layout .map-bottom {
+  padding: 8px 18px 12px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.monitor-layout .sector-readouts {
+  border-top: 1px solid var(--border);
+  background: var(--panel-head);
+}
+
+.monitor-layout .sector-readouts > div {
+  padding: 12px 16px;
+  border-right: 1px solid var(--border);
+}
+
+.monitor-layout .sector-readouts > div:last-child {
+  border-right: none;
+}
+
+.monitor-layout .sector-readouts > div > span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.monitor-layout .sector-readouts > div > span small {
+  font-size: 8px;
+  color: var(--cyan);
+}
+
+.monitor-layout .sector-readouts strong {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 4px 0 2px;
+  color: #ffffff;
+}
+
+.monitor-layout .sector-readouts > div > small {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+/* ── Pace & Evolution ─────────────────────────────────────────────────────── */
+.monitor-layout .pace-panel {
+  overflow: hidden;
+}
+
+.monitor-layout .mini-tabs button {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  padding: 4px 8px;
+  color: var(--muted);
+  border-radius: 3px;
+}
+
+.monitor-layout .mini-tabs button.active {
+  background: rgba(0, 212, 180, 0.12);
+  color: var(--cyan);
+}
+
+.monitor-layout .plot {
+  padding: 10px 14px 0;
+}
+
+.monitor-layout .plot-key {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.monitor-layout .plot svg text {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  fill: var(--muted);
+}
+
+.monitor-layout .gridline {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 0.8;
+}
+
+/* ── Strategy Command Panel ───────────────────────────────────────────────── */
+.monitor-layout .decision-head h2 {
+  font-family: var(--font-head);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--mint);
+  letter-spacing: 1px;
+}
+
+.monitor-layout .decision-tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+}
+
+.monitor-layout .action-values {
+  gap: 12px;
+}
+
+.monitor-layout .action-values > div > div:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.monitor-layout .decision-reason p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8cb2c7;
+}
+
+.monitor-layout .panel-link {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+}
+
+/* ── Bottom Transport Bar ─────────────────────────────────────────────────── */
+.monitor-layout .transport {
+  left: 0;
+  height: 52px;
+  padding: 0 20px;
+  background: rgba(3, 7, 12, 0.95);
+  border-top: 1px solid var(--border);
+  gap: 18px;
+}
+
+.monitor-layout .transport-action {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1.2px;
+  color: var(--cyan);
+}
+
+.monitor-layout .scrubber > div {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.monitor-layout .playback-buttons select {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.monitor-layout .replay-indicator {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+}
+
+/* ── Research & Validation Views Reskin ───────────────────────────────────── */
+.monitor-layout .section-intro h2 {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.monitor-layout .section-intro p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8cb2c7;
+}
+
+.monitor-layout .record-hero h2 {
+  font-family: var(--font-head);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--mint);
+  letter-spacing: 1px;
+}
+
+.monitor-layout .record-hero p {
+  font-size: 12px;
+  color: #d8edf6;
+  line-height: 1.7;
+}
+
+.monitor-layout .record-metrics .metric > strong {
+  font-family: var(--font-head);
+  font-size: 20px;
+}
+
+.monitor-layout .segmented > button {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.monitor-layout .segmented > button.active {
+  background: rgba(0, 212, 180, 0.12);
+  color: var(--cyan);
+}
+
+.monitor-layout .attribution-bars > div {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.monitor-layout .benchmark-row > span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #ffffff;
+}
+
+.monitor-layout .benchmark-row > strong {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.monitor-layout .data-table {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.monitor-layout .data-table th {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.monitor-layout .data-table td {
+  color: #d8edf6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}

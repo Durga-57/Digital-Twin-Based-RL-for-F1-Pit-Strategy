@@ -1,0 +1,147 @@
+{
+  "seed": 22,
+  "shaping": false,
+  "episodes": 600,
+  "environmentSteps": 32400,
+  "episodesPerCircuit": {
+    "Bahrain": 200,
+    "Silverstone": 200,
+    "Monza": 200
+  },
+  "trainingCircuits": [
+    "Bahrain",
+    "Silverstone",
+    "Monza"
+  ],
+  "calibrationHash": "f520cbe9a268cf57916936fc0a8eed0bb58681088f9df0e2a83ea22dec35c8e6",
+  "featureNames": [
+    "Race progress",
+    "Tyre age",
+    "Soft fitted",
+    "Medium fitted",
+    "Hard fitted",
+    "Soft used",
+    "Medium used",
+    "Hard used",
+    "Soft inventory",
+    "Medium inventory",
+    "Hard inventory",
+    "Position",
+    "Gap ahead",
+    "Gap behind",
+    "Gap to leader",
+    "Last lap / reference",
+    "Estimated degradation",
+    "Current safety car",
+    "Pit loss",
+    "Bahrain",
+    "Silverstone",
+    "Monza"
+  ],
+  "seconds": 33.27034739998635,
+  "agent": "D3RQN-PER",
+  "replay": "Full episodes, exact recurrent context, episode-level prioritized replay",
+  "driver": "HAM",
+  "startingPosition": 6,
+  "startingInventory": [
+    2,
+    2,
+    2
+  ],
+  "envConfig": {
+    "laps": 53,
+    "driver": "HAM",
+    "starting_compound": 1,
+    "starting_age": 0,
+    "starting_position": 6,
+    "field_size": 20,
+    "gamma": 1.0,
+    "shaping": false,
+    "potential_scale": 0.001,
+    "stochastic": true,
+    "safety_car_probability": 0.0,
+    "reward_mode": "sparse_position"
+  },
+  "sourceHashes": {
+    "agent.py": "815107a69a65897cec575f69b9b2749667420aa1e7d88e8cd553294586dd8f44",
+    "data.py": "d37cdc71084b2baad592c9044be0dcd6f830e6c71f70a1f23a2c67a14fa5fa85",
+    "env.py": "75b6ef2032b64a47704e91d27f331b2a840b8b3f3844e4f07beceaa9d0d434c8",
+    "experiment.py": "54b6616f46b0357a60fba1fd056c263a31ab349eddb8604ed199483973f09135",
+    "explain.py": "f642d471c776d417e5b49d58c57f04652fe730e715b79a31755aba3424406e37",
+    "__init__.py": "3c32b08c54425431b2b022100371c5fef9d4c59e8129387cf70d9b48349711b1"
+  },
+  "config": {
+    "features": 22,
+    "hidden": 32,
+    "gamma": 1.0,
+    "learning_rate": 0.0005,
+    "batch_size": 8,
+    "capacity": 500,
+    "alpha": 0.6,
+    "target_interval": 50
+  },
+  "torchVersion": "2.13.0+cpu",
+  "pythonVersion": "3.13.3",
+  "curve": [
+    {
+      "episode": 60,
+      "environmentSteps": 3240,
+      "meanValidationPosition": 20.0,
+      "loss": 0.0005011376924812794
+    },
+    {
+      "episode": 120,
+      "environmentSteps": 6480,
+      "meanValidationPosition": 16.333333333333332,
+      "loss": 0.0001445166126359254
+    },
+    {
+      "episode": 180,
+      "environmentSteps": 9720,
+      "meanValidationPosition": 17.88888888888889,
+      "loss": 0.00033058488043025136
+    },
+    {
+      "episode": 240,
+      "environmentSteps": 12960,
+      "meanValidationPosition": 17.88888888888889,
+      "loss": 2.4497470803908072e-05
+    },
+    {
+      "episode": 300,
+      "environmentSteps": 16200,
+      "meanValidationPosition": 19.11111111111111,
+      "loss": 9.635682363295928e-05
+    },
+    {
+      "episode": 360,
+      "environmentSteps": 19440,
+      "meanValidationPosition": 18.333333333333332,
+      "loss": 0.00010315222607459873
+    },
+    {
+      "episode": 420,
+      "environmentSteps": 22680,
+      "meanValidationPosition": 18.77777777777778,
+      "loss": 8.145620813593268e-05
+    },
+    {
+      "episode": 480,
+      "environmentSteps": 25920,
+      "meanValidationPosition": 17.88888888888889,
+      "loss": 5.574452006840147e-05
+    },
+    {
+      "episode": 540,
+      "environmentSteps": 29160,
+      "meanValidationPosition": 17.88888888888889,
+      "loss": 0.0001055239699780941
+    },
+    {
+      "episode": 600,
+      "environmentSteps": 32400,
+      "meanValidationPosition": 17.88888888888889,
+      "loss": 5.292885907692835e-05
+    }
+  ]
+}
